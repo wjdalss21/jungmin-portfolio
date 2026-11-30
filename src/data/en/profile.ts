@@ -23,12 +23,11 @@ export const PROFILE_EN: ProfileContent = {
   aboutParagraphs: [
     'Whatever project or task I take on, I first try to understand why it needs to be done and how the whole flow fits together. Then I think through where I can contribute within that flow before I start moving.',
     'At Stellar&, working on a platform that adapts web novels into AI video, I started by understanding the purpose of the service and how production works. Then I considered whether users could easily tell what to do at each step, and whether complex choices or explanations might get in their way. Within my role, I looked at the flow from the user’s side and searched for ways to make the production process easier and more intuitive.',
-    'Work that started this way led to a conference Grand Prize (IN-Fit), a contest Excellence Award (AI learning agent for middle-aged adults), and a first-author journal paper (docent UX study).',
   ],
   metrics: [
     { value: '4', label: 'Projects planned' },
     { value: '1', label: 'Conference grand prize' },
-    { value: '1', label: 'Journal paper (first author)' },
+    { value: '2', label: 'Journal papers' },
   ],
   publications: [
     {
