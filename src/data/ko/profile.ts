@@ -2,7 +2,7 @@ import type { ProfileContent } from '../../types'
 
 export const PROFILE_KO: ProfileContent = {
   name: '박정민',
-  role: 'AX & PM 지원자',
+  role: 'AX & AI 기획 지원자',
   school: '경기대학교 경영정보학과',
   headline: ['데이터로 문제를 찾고,', 'AI로 해결을 설계합니다'],
   intro: '사용자 데이터를 분석해 문제를 정의하고, AI 기능을 기획해 실제로 써 볼 수 있는 화면까지 만듭니다.',
