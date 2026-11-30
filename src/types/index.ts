@@ -98,11 +98,18 @@ export interface PublicationEntry {
   url?: string
 }
 
+export interface CredentialDetail {
+  label: string
+  body: string
+}
+
 export interface Credential {
   title: string
   issuer: string
   date: string
   note?: string
+  // 경력 항목에서 실제로 맡은 일을 소제목 + 설명으로 나열
+  details?: CredentialDetail[]
 }
 
 export interface SkillGroup {

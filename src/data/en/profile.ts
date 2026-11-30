@@ -135,8 +135,27 @@ export const PROFILE_EN: ProfileContent = {
   ],
   activities: [
     { title: 'AI Content Planning Intern', issuer: 'Stellar&', date: '2025 - present' },
-    { title: 'SoDAlab lab website', issuer: 'SoDAlab', date: '2025' },
-    { title: 'SoDAlab Instagram channel', issuer: 'SoDAlab', date: '2025' },
+    {
+      title: 'Undergraduate Researcher, SoDAlab',
+      issuer:
+        'At the E-Business Lab (SoDAlab), I collected and preprocessed business data such as e-commerce data, ran statistical and text analyses, and wrote and presented research papers.',
+      date: '2025.02 - 2026.05',
+      details: [
+        {
+          label: 'Personal mobility (PM) accident analysis',
+          body: 'Analyzed National Police Agency public data to identify factors affecting severity by accident type. I handled data analysis and paper writing, leading to a Korea Society of IT Services presentation and a KCI journal publication.',
+        },
+        {
+          label: 'Personalized docent AI research',
+          body: 'Planned a LangChain and RAG service that explains artworks based on each visitor’s interests and background. In the follow-up study, I analyzed user reviews to derive UX attributes and improvements, published as first author.',
+        },
+        {
+          label: 'Industry and university joint research',
+          body: 'Analyzed user reactions to web novel adaptations in collaboration with Stellar&, and produced AI human lecture videos and a report with Dongguk University.',
+        },
+        { label: 'Lab operations', body: 'Built the lab website and ran its Instagram channel.' },
+      ],
+    },
   ],
   contactTitle: 'I plan by closing the gap between the people who make things and the people who see them.',
   contactBody: 'Web novels or short-form video, I’d love to talk.',
