@@ -14,7 +14,6 @@ export const TALKY_OWL_KO: Work = {
   tags: ['Next.js', 'TanStack Query', 'Gemini API'],
   cover: { tone: 'mint', image: img('talkyowl-cover.webp'), imageAlt: '말해부엉 서비스 소개 화면', imagePosition: 'center' },
   featured: true,
-  contribution: null,
   liveUrl: 'https://talky-owl-iota.vercel.app',
   repoUrl: 'https://github.com/wjdalss21/TALKY-OWL',
   detail: {
@@ -116,7 +115,6 @@ export const MUSE_KO: Work = {
   tags: ['Next.js', 'Claude API', 'Supabase'],
   cover: { tone: 'mint', image: img('docent-hero.webp'), imageAlt: 'MUSE AI 도슨트 시작 화면', imagePosition: 'center 32%' },
   featured: true,
-  contribution: null,
   liveUrl: 'https://muse-nu-lemon.vercel.app/',
   repoUrl: 'https://github.com/wjdalss21/Docent',
   detail: {

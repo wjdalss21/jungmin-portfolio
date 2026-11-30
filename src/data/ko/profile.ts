@@ -15,7 +15,7 @@ export const PROFILE_KO: ProfileContent = {
     { question: '왜 조회수가 팔로우로 이어지지 않을까?', project: 'SNS 실험', href: '/projects/sns-experiment' },
   ],
   highlights: [
-    { label: '현재', value: '스텔라앤 AI 콘텐츠 기획 인턴' },
+    { label: '경력', value: '스텔라앤 AI 콘텐츠 기획 인턴' },
     { label: '수상', value: '학회 대상, 공모전 우수상, 해커톤 수상' },
     { label: '자격', value: 'SQLD, ADSP' },
   ],
@@ -145,7 +145,7 @@ export const PROFILE_KO: ProfileContent = {
   ],
 
   activities: [
-    { title: 'AI 콘텐츠 기획 인턴', issuer: '스텔라앤', date: '2025 - 현재' },
+    { title: 'AI 콘텐츠 기획 인턴', issuer: '스텔라앤', date: '2026.07 - 2026.10' },
     {
       title: 'SoDAlab 연구실 학부생',
       issuer:

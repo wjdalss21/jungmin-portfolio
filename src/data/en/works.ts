@@ -15,8 +15,7 @@ export const WORKS_EN: Work[] = [
     cover: { tone: 'navy', image: img('mithril-home.webp'), imageAlt: 'MITHRIL creation mode selection screen', imagePosition: 'left top' },
     isPrivate: true,
     featured: true,
-    contribution: null,
-  },
+    },
   {
     slug: 'infit',
     kind: 'project',
@@ -31,8 +30,7 @@ export const WORKS_EN: Work[] = [
     tags: ['Multimodal AI', 'LangGraph', 'Service planning'],
     cover: { tone: 'accent', image: img('infit-home.png'), imageAlt: 'IN-Fit home screen' },
     featured: true,
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         'Brands choosing influencers tend to rely on narrow metrics like follower counts and views. Numbers alone cannot tell whether a creator’s tone actually fits the brand, so we planned a multimodal AI agent that reads images and video as well as text.',
         'The evaluation framework is built on the three factors of Source Credibility Theory (Ohanian, 1990): expertise, trustworthiness, and attractiveness. Seven specialized agents run in sequence, from candidate discovery to the final score.',
@@ -117,8 +115,7 @@ export const WORKS_EN: Work[] = [
     tags: ['LangChain', 'RAG', 'BERTopic'],
     cover: { tone: 'navy' },
     featured: true,
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         'Unlike a traditional audio guide that reads the same script for every artwork, we planned a LangChain and RAG docent AI that adjusts its explanation to each visitor’s interests and background.',
         'The presentation went well, but “the technology works” and “users feel it is a good experience” are different questions. Nobody asked me to, but I carried that question into a follow-up study.',
@@ -196,8 +193,7 @@ export const WORKS_EN: Work[] = [
     tags: ['Seedance 2.5', 'Short-form', 'Trend research'],
     cover: { tone: 'paper' },
     featured: true,
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         'I ran three content lines and compared reactions: “Byeolsu” for office workers in their 20s and 30s, “Arin,” an IP character for a global audience, and the emerging live-action AI drama format.',
       ],
@@ -235,8 +231,7 @@ export const WORKS_EN: Work[] = [
     venue: 'Industry project with Stellar&',
     tags: ['UGC', 'Sentiment analysis', 'OSMU'],
     cover: { tone: 'navy' },
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         'We analyzed reviews and community posts to learn where audiences feel satisfied or let down when web novels and webtoons are adapted into animation or drama. Only publicly shareable parts are included here.',
       ],
@@ -272,8 +267,7 @@ export const WORKS_EN: Work[] = [
     award: 'Service Track Award',
     tags: ['Chatbot', 'Personalization', 'Hackathon'],
     cover: { tone: 'mint' },
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         'Instead of star ratings, this chatbot analyzes what guests actually wrote to recommend hotels for specific needs like “quiet and close to downtown.”',
       ],
@@ -305,8 +299,7 @@ export const WORKS_EN: Work[] = [
     tags: ['AI agent', 'Recommendation', 'Social impact'],
     cover: { tone: 'accent' },
     featured: true,
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         'We designed an AI agent that helps middle-aged adults left behind by digital transformation find learning that matches their level.',
       ],
@@ -335,8 +328,7 @@ export const WORKS_EN: Work[] = [
     role: 'UX research, improvement design',
     tags: ['UX research', 'Benchmarking', 'Redesign'],
     cover: { tone: 'paper' },
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         'Reviews strongly influence purchases on digital reading platforms, yet the Kyobo E-book app’s review experience had several points of friction.',
       ],
@@ -370,8 +362,7 @@ export const WORKS_EN: Work[] = [
     venue: 'E-Marketing course',
     tags: ['Sentiment analysis', 'Topic modeling', 'Marketing strategy'],
     cover: { tone: 'navy' },
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         'We collected Melon app reviews, analyzed what users like and dislike, and proposed a strategy against Spotify and YouTube Music.',
       ],
@@ -406,8 +397,7 @@ export const WORKS_EN: Work[] = [
     award: 'KCI journal',
     tags: ['CCA', 'Network analysis', 'Public data'],
     cover: { tone: 'accent' },
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         'We analyzed Korean National Police Agency accident data on e-scooters and e-bikes with CCA and network analysis to identify what drives accident severity for each accident type.',
       ],
