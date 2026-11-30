@@ -8,14 +8,43 @@ export const WORKS_KO: Work[] = [
     slug: 'mithril',
     kind: 'project',
     title: 'MITHRIL',
-    summary: '웹소설을 AI 비디오로 각색하는 플랫폼. 출시 전이라 상세 내용은 런칭 후 공개합니다.',
+    summary: '웹소설·웹툰 원작을 숏폼 애니메이션 초안으로 바꾸는 AI 비디오 제작 플랫폼. 출시 전 서비스라 공개 가능한 범위에서 제 기여를 정리했습니다.',
     period: '2026.07 - 2026.10',
     team: '스텔라앤',
     role: 'AI 콘텐츠 기획 인턴',
     tags: ['AI 비디오', '웹소설', '서비스 기획'],
     cover: { tone: 'navy', image: img('mithril-home.webp'), imageAlt: 'MITHRIL 제작 방식 선택 화면', imagePosition: 'left top' },
-    isPrivate: true,
     featured: true,
+    detail: {
+      overview: [
+        'MITHRIL은 웹소설, 웹툰, 만화 원작을 예고편이나 시리즈 형태의 숏폼 애니메이션 초안으로 바꾸는 스텔라앤의 AI 비디오 제작 플랫폼입니다. 작품 분석부터 대본, 캐릭터, 연출, 스토리보드, 영상, 최종 컷까지 단계별로 제작을 돕습니다.',
+        '저는 AI 콘텐츠 기획 인턴으로 참여해 원작 독자의 반응을 분석하고, 생성형 영상 도구와 프롬프트 트렌드를 조사하며, 실제 원작으로 제작 흐름을 직접 돌려 보고 개선점을 정리했습니다. 출시 전이라 수치와 세부 기능은 공개 가능한 범위로만 적었습니다.',
+      ],
+      problem: [
+        '웹소설 IP를 영상으로 만들려면 각색, 캐릭터 디자인, 연출, 제작 단계마다 큰 비용과 시간이 듭니다.',
+        '생성형 영상 도구로 비용은 줄일 수 있지만, 컷마다 캐릭터 외형이 달라지거나 원작 분위기와 어긋나는 문제가 생깁니다.',
+      ],
+      approachTitle: '내 역할',
+      approach: [
+        { title: '독자 반응 분석', body: '원작과 영상화 콘텐츠에 대한 독자 반응을 분석해, 영상으로 옮길 때 독자가 중요하게 여기는 요소를 정리했습니다.' },
+        { title: '프롬프트·AI 영상 트렌드 리서치', body: 'Seedance, Higgsfield 등 생성형 영상 도구와 프롬프트 작성 방식을 조사해 제작 단계에서 참고할 수 있게 정리했습니다.' },
+        { title: '콘텐츠 실험', body: '실제 원작으로 캐릭터 설정부터 샷별 영상 생성까지 흐름을 직접 돌려 보며 결과물을 만들고 비교했습니다.' },
+        { title: '제작 흐름 검토', body: '단계별 화면과 결과물을 써 보며 캐릭터 일관성, 원작 분위기 유지처럼 개선이 필요한 지점을 정리해 공유했습니다.' },
+      ],
+      flow: ['작품 분석', '대본', '캐릭터', '연출', '스토리보드', '영상', '최종 컷'],
+      gallery: [
+        { src: img('mithril-landing.webp'), caption: '시작 화면. 원작으로 예고편이나 시리즈를 만드는 두 가지 제작 방식을 고릅니다.' },
+        { src: img('mithril-video.webp'), caption: '영상 단계. 승인된 스토리보드로 샷별 영상 클립을 만들고, 샷마다 프롬프트를 고칠 수 있습니다.' },
+        { src: img('mithril-create.webp'), caption: '영상 생성 화면. 프롬프트에 @로 캐릭터를 불러와 같은 외형을 유지한 채 영상을 만듭니다.' },
+      ],
+      results: [
+        '독자 반응 분석과 프롬프트·트렌드 리서치 결과를 제작 기획 참고 자료로 정리',
+        '실제 원작을 활용한 캐릭터·영상 생성 실험과 제작 흐름 개선점 공유',
+      ],
+      retrospective: [
+        'AI 영상은 한 번에 잘 만드는 것보다, 원작의 분위기와 캐릭터가 단계마다 유지되도록 제작 흐름을 나누는 것이 중요하다는 걸 배웠습니다.',
+      ],
+    },
     },
   {
     slug: 'infit',
@@ -190,9 +219,9 @@ export const WORKS_KO: Work[] = [
     period: '2025 - 2026',
     team: '스텔라앤',
     role: '콘텐츠 기획, 트렌드 리서치',
-    award: '최고 14.3만 조회',
-    tags: ['Seedance 2.5', '숏폼', '트렌드 리서치'],
-    cover: { tone: 'paper' },
+    award: '별수 16만 조회',
+    tags: ['프롬프트 트렌드 리서치', 'AI 콘텐츠·숏폼 트렌드 리서치'],
+    cover: { tone: 'paper', image: img('sns-byeolsu.webp'), imageAlt: '별수 릴스 화면', imagePosition: 'center 35%' },
     featured: true,
       links: [
       { label: '별수 릴스 (Instagram)', url: 'https://www.instagram.com/reel/DdGe27uiqEh/' },
@@ -217,8 +246,11 @@ export const WORKS_KO: Work[] = [
           usage: '캐릭터 숏폼과 실사 드라마형 영상 제작',
         },
       ],
+      gallery: [
+        { src: img('sns-byeolsu.webp'), caption: '별수 릴스. 직장인 익명 커뮤니티 글을 귀여운 캐릭터 영상과 함께 보여 주는 형식입니다.', portrait: true },
+      ],
       results: [
-        '별수 단일 영상 최고 14.3만 조회 기록',
+        '광고 집행 없이 별수 콘텐츠만으로 누적 16만 조회 (단일 영상 최고 14.3만)',
         '조회수에 비해 팔로워 전환이 낮았습니다. 콘텐츠마다 타깃·주제·형식이 달라 AI 여부의 영향을 따로 분리하지는 못했습니다.',
       ],
       retrospective: [
@@ -269,7 +301,7 @@ export const WORKS_KO: Work[] = [
     title: '리뷰 기반 호텔 추천 AI 챗봇',
     summary: '투숙객 리뷰를 속성별로 분해해, 자연어 질문에 근거와 함께 호텔을 추천하는 챗봇.',
     period: '2025.08',
-    team: '박정민, 주수빈',
+    team: '박정민, 주수빈, 브루나이 현지 팀원 1명',
     role: '서비스 기획, 데이터 설계',
     venue: 'Kensington College of Business Global AI & SW Hackathon',
     award: 'Service 분야 수상',
@@ -413,7 +445,7 @@ export const WORKS_KO: Work[] = [
         '리뷰에 쌓인 소비자 목소리가 체계적으로 분석되지 않아 개선 우선순위가 불명확했습니다.',
       ],
       approach: [
-        { title: '데이터 수집', body: '앱 스토어 리뷰를 크롤링하고 정제했습니다.' },
+        { title: '데이터 수집', body: '앱 스토어 리뷰 약 1만 건을 크롤링하고 정제했습니다.' },
         { title: '감성 분류', body: '긍정, 부정, 중립으로 분류하고 주요 키워드를 추출했습니다.' },
         { title: '토픽 모델링', body: '만족 요인과 불만 요인을 주제별로 묶었습니다.' },
         { title: '전략 연결', body: '분석 결과를 STP와 4P 관점의 액션 플랜으로 연결했습니다.' },
