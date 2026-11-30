@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowSquareOut, ArrowUpRight } from '@phosphor-icons/react'
 import Reveal from '../../components/Reveal'
 import { useLang } from '../../i18n/useLang'
@@ -46,20 +48,35 @@ function PublicationRow({ pub }: { pub: PublicationEntry }) {
 export default function ResearchSection() {
   const { profile, t } = useLang()
   const years = [...new Set(profile.publications.map((p) => p.year))]
+  const reduce = useReducedMotion()
+  const timelineRef = useRef<HTMLDivElement>(null)
+  // 타임라인 선이 스크롤 진행에 맞춰 위에서 아래로 그려짐
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ['start 0.75', 'end 0.6'] })
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1])
 
   return (
     <section id="research" className="section bg-surface">
       <div className="container-page">
         <Reveal>
           <h2 className="section-title">{t.research.title}</h2>
-<p className="mt-4 max-w-[60ch] text-lg">{t.research.intro}</p>
+          <p className="mt-4 max-w-[60ch] text-lg">{t.research.intro}</p>
         </Reveal>
 
-        <div className="mt-14 space-y-12">
+        <div ref={timelineRef} className="relative mt-14">
+          <span className="absolute bottom-2 left-[6px] top-3 w-px bg-line/15" aria-hidden="true" />
+          <motion.span
+            style={reduce ? undefined : { scaleY: lineScale }}
+            className="absolute bottom-2 left-[5.5px] top-3 w-[2px] origin-top bg-accent"
+            aria-hidden="true"
+          />
           {years.map((year) => (
-            <Reveal key={year} className="grid gap-4 md:grid-cols-12">
-              <p className="font-display text-4xl font-semibold tabular-nums text-accent md:col-span-2">{year}</p>
-              <div className="divide-y divide-line/10 md:col-span-10">
+            <Reveal key={year} className="relative grid gap-3 pb-12 pl-9 last:pb-0 md:grid-cols-[8rem_1fr] md:gap-8">
+              <span
+                className="absolute left-0 top-3 h-[13px] w-[13px] rounded-full border-2 border-accent bg-surface"
+                aria-hidden="true"
+              />
+              <p className="font-display text-4xl font-semibold tabular-nums leading-none text-accent">{year}</p>
+              <div className="divide-y divide-line/10">
                 {profile.publications.filter((p) => p.year === year).map((pub) => (
                   <PublicationRow key={pub.title} pub={pub} />
                 ))}
