@@ -10,7 +10,7 @@ export default function HighlightsBand() {
   const { profile, t } = useLang()
 
   return (
-    <section className="container-page pb-8" aria-label={t.highlightsAria}>
+    <section className="container-page pb-8 pt-10 md:pt-16" aria-label={t.highlightsAria}>
       <Reveal>
         <dl className="grid gap-px overflow-hidden rounded-card md:grid-cols-3">
           {profile.highlights.map((item, i) => {
