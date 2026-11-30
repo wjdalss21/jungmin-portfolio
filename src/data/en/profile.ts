@@ -2,7 +2,7 @@ import type { ProfileContent } from '../../types'
 
 export const PROFILE_EN: ProfileContent = {
   name: 'Jungmin Park',
-  role: 'AX & PM candidate',
+  role: 'AX & AI Planning candidate',
   school: 'Management Information Systems, Kyonggi University',
   headline: ['I find problems in data', 'and design solutions with AI'],
   intro: 'I analyze user data to define problems, plan AI features, and build screens people can actually try.',
