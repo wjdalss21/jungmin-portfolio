@@ -5,7 +5,6 @@ import {
   Article,
   CalendarBlank,
   ChartLineUp,
-  ChartPieSlice,
   ChatCircleText,
   CheckCircle,
   FlowArrow,
@@ -32,7 +31,7 @@ import FlowSteps from '@/components/FlowSteps'
 import TermText from '@/components/TermText'
 import { Badge } from '@/components/ui/badge'
 import { useLang } from '@/i18n/useLang'
-import type { Contribution, Work } from '@/types'
+import type { Work } from '@/types'
 
 function Block({
   title,
@@ -55,23 +54,6 @@ function Block({
       </h2>
       <div className="md:col-span-9">{children}</div>
     </Reveal>
-  )
-}
-
-function ContributionChart({ items, emptyText }: { items: Contribution[] | null; emptyText: string }) {
-  if (!items || items.length === 0) {
-    return <p className="rounded-card border border-dashed border-line/25 px-6 py-8 text-muted">{emptyText}</p>
-  }
-  return (
-    <ul className="space-y-4">
-      {items.map((c) => (
-        <li key={c.area} className="grid grid-cols-[8rem_1fr_3rem] items-center gap-4">
-          <span className="text-sm">{c.area}</span>
-          <span className="h-2 rounded-full bg-accent" style={{ width: `${c.percent}%` }} />
-          <span className="text-right text-sm font-semibold tabular-nums text-ink">{c.percent}%</span>
-        </li>
-      ))}
-    </ul>
   )
 }
 
@@ -339,14 +321,6 @@ export default function WorkDetailBody({ work }: { work: Work }) {
             </ul>
           </Block>
         )}
-
-        <Block
-          title={t.detail.contribution}
-          icon={ChartPieSlice}
-          className={work.contribution ? '' : 'print:hidden'}
-        >
-          <ContributionChart items={work.contribution} emptyText={t.detail.contributionEmpty} />
-        </Block>
 
         <Block title={t.detail.retrospective} icon={ChatCircleText}>
           <div className="space-y-4 text-base leading-relaxed md:text-lg">

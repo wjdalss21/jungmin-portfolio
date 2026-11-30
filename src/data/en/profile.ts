@@ -15,7 +15,7 @@ export const PROFILE_EN: ProfileContent = {
     { question: 'Why don’t views turn into follows?', project: 'SNS experiment', href: '/projects/sns-experiment' },
   ],
   highlights: [
-    { label: 'Now', value: 'AI Content Intern, Stellar&' },
+    { label: 'Experience', value: 'AI Content Intern, Stellar&' },
     { label: 'Awards', value: 'Grand Prize, Excellence Award, Hackathon Award' },
     { label: 'Certified', value: 'SQLD, ADsP' },
   ],
@@ -135,7 +135,7 @@ export const PROFILE_EN: ProfileContent = {
     { title: 'ADsP', issuer: 'Korea Data Agency', date: '2025.09' },
   ],
   activities: [
-    { title: 'AI Content Planning Intern', issuer: 'Stellar&', date: '2025 - present' },
+    { title: 'AI Content Planning Intern', issuer: 'Stellar&', date: '2026.07 - 2026.10' },
     {
       title: 'Undergraduate Researcher, SoDAlab',
       issuer:

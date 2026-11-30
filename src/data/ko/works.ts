@@ -16,8 +16,7 @@ export const WORKS_KO: Work[] = [
     cover: { tone: 'navy', image: img('mithril-home.webp'), imageAlt: 'MITHRIL 제작 방식 선택 화면', imagePosition: 'left top' },
     isPrivate: true,
     featured: true,
-    contribution: null,
-  },
+    },
   {
     slug: 'infit',
     kind: 'project',
@@ -32,8 +31,7 @@ export const WORKS_KO: Work[] = [
     tags: ['멀티모달 AI', 'LangGraph', '서비스 기획'],
     cover: { tone: 'accent', image: img('infit-home.png'), imageAlt: 'IN-Fit 홈 화면' },
     featured: true,
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         '브랜드가 협업할 인플루언서를 고를 때 팔로워 수, 조회수 같은 단편 지표에만 의존한다는 한계에서 출발했습니다. 숫자만으로는 콘텐츠 톤이 브랜드와 실제로 맞는지 알 수 없다고 판단해, 텍스트뿐 아니라 이미지와 영상까지 함께 읽는 멀티모달 AI 에이전트를 기획했습니다.',
         'Source Credibility Theory(Ohanian, 1990)의 전문성, 신뢰성, 매력성 3요소를 평가 체계의 뼈대로 삼았고, 7개의 전문 에이전트가 후보 탐색부터 최종 점수 산출까지 순차적으로 수행합니다.',
@@ -118,8 +116,7 @@ export const WORKS_KO: Work[] = [
     tags: ['LangChain', 'RAG', 'BERTopic'],
     cover: { tone: 'navy' },
     featured: true,
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         '전시물마다 고정된 설명을 읽어주는 기존 도슨트와 달리, 관람객의 관심사와 배경지식에 맞춰 설명을 다르게 구성해주는 LangChain, RAG 기반 도슨트 AI를 기획했습니다.',
         '발표 반응은 좋았지만 “기술이 잘 작동하는 것”과 “사용자가 좋은 경험으로 느끼는 것”은 다른 문제였습니다. 아무도 시키지 않은 이 질문을 후속 연구로 이어갔습니다.',
@@ -197,8 +194,7 @@ export const WORKS_KO: Work[] = [
     tags: ['Seedance 2.5', '숏폼', '트렌드 리서치'],
     cover: { tone: 'paper' },
     featured: true,
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         '2030 직장인 타겟 “별수”, 글로벌 타겟 IP 캐릭터 “아린”, 떠오르는 AI 실사 드라마 형식까지 세 갈래 콘텐츠를 직접 운영하며 반응을 비교했습니다.',
       ],
@@ -238,8 +234,7 @@ export const WORKS_KO: Work[] = [
     venue: '스텔라앤 기업 협업',
     tags: ['UGC', '감성분석', 'OSMU'],
     cover: { tone: 'navy' },
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         '웹소설, 웹툰이 애니메이션이나 드라마로 전환될 때 소비자가 어디에서 만족하고 실망하는지를 리뷰와 커뮤니티 데이터로 분석했습니다. 기업 협업 특성상 공개 가능한 범위만 정리했습니다.',
       ],
@@ -275,8 +270,7 @@ export const WORKS_KO: Work[] = [
     award: 'Service 분야 수상',
     tags: ['챗봇', '개인화 추천', '해커톤'],
     cover: { tone: 'mint' },
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         '별점이 아닌 실제 리뷰 내용을 분석해 “조용하고 시내에서 가까운 곳”처럼 구체적인 니즈에 맞는 호텔을 추천하는 AI 챗봇입니다.',
       ],
@@ -308,8 +302,7 @@ export const WORKS_KO: Work[] = [
     tags: ['AI 에이전트', '추천', '사회문제'],
     cover: { tone: 'accent' },
     featured: true,
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         '디지털 전환에서 소외된 중·장년층이 자기 수준에 맞는 교육을 찾도록 돕는 맞춤형 AI 교육 추천 에이전트를 설계했습니다.',
       ],
@@ -338,8 +331,7 @@ export const WORKS_KO: Work[] = [
     role: 'UX 리서치, 개선안 설계',
     tags: ['UX 리서치', '벤치마킹', '리디자인'],
     cover: { tone: 'paper' },
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         '디지털 독서 플랫폼에서 리뷰는 구매 결정에 큰 영향을 미치지만, 교보문고 E-book 앱의 리뷰 경험에는 여러 마찰이 있었습니다.',
       ],
@@ -373,8 +365,7 @@ export const WORKS_KO: Work[] = [
     venue: 'E마케팅',
     tags: ['감성분석', '토픽 모델링', '마케팅 전략'],
     cover: { tone: 'navy' },
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         '멜론 앱 리뷰를 수집해 소비자가 긍정적으로 느끼는 요소와 불만 요소를 분석하고, 스포티파이와 유튜브 뮤직 대비 전략을 제안했습니다.',
       ],
@@ -409,8 +400,7 @@ export const WORKS_KO: Work[] = [
     award: 'KCI 게재',
     tags: ['CCA', '네트워크 분석', '공공데이터'],
     cover: { tone: 'accent' },
-    contribution: null,
-    detail: {
+      detail: {
       overview: [
         '킥보드, 전동 자전거 등 개인형 이동장치 경찰청 사고 데이터를 CCA와 네트워크 분석으로 다차원적으로 분석해, 사고 유형별 심각도에 영향을 미치는 요인을 규명했습니다.',
       ],

@@ -28,11 +28,6 @@ export interface GalleryImage {
   caption: string
 }
 
-export interface Contribution {
-  area: string
-  percent: number
-}
-
 export interface Publication {
   title: string
   authors: string
@@ -81,7 +76,6 @@ export interface Work {
   cover: WorkCover
   isPrivate?: boolean
   featured?: boolean
-  contribution: Contribution[] | null
   // 외부에서 직접 써볼 수 있는 서비스 링크
   liveUrl?: string
   repoUrl?: string
