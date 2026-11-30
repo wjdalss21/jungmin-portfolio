@@ -66,9 +66,11 @@ export default function ResearchSection() {
           <span className="absolute bottom-2 left-[6px] top-3 w-px bg-line/15" aria-hidden="true" />
           <motion.span
             style={reduce ? undefined : { scaleY: lineScale }}
-            className="absolute bottom-2 left-[5.5px] top-3 w-[2px] origin-top bg-accent"
+            className="absolute bottom-2 left-[5px] top-3 w-[3px] origin-top rounded-full bg-accent"
             aria-hidden="true"
-          />
+          >
+            <span className="shine-line print:hidden" />
+          </motion.span>
           {years.map((year) => (
             <Reveal key={year} className="relative grid gap-3 pb-12 pl-9 last:pb-0 md:grid-cols-[8rem_1fr] md:gap-8">
               <span
