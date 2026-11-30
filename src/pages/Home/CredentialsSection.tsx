@@ -50,12 +50,20 @@ export default function CredentialsSection() {
 
           <Reveal delay={0.06} className="lg:col-span-5">
             <GroupTitle icon={Certificate}>{t.credentials.certificates}</GroupTitle>
-            <ul className="mt-6 grid grid-cols-3 gap-3">
+            <ul className="mt-6 grid gap-3">
               {profile.certificates.map((cert) => (
-                <li key={cert.title} className="rounded-xl bg-surface p-4 ring-1 ring-inset ring-line/10">
-                  <p className="font-display text-xl font-semibold leading-tight text-ink">{cert.title}</p>
-                  <p className="mt-2 text-xs tabular-nums text-muted">{cert.date}</p>
-                  {cert.note && <p className="mt-1 text-xs text-muted">{cert.note}</p>}
+                <li
+                  key={cert.title}
+                  className="flex items-center justify-between gap-4 rounded-xl bg-surface px-5 py-4 ring-1 ring-inset ring-line/10"
+                >
+                  <div className="min-w-0">
+                    <p className="font-display text-xl font-semibold leading-tight text-ink">{cert.title}</p>
+                    <p className="mt-1 text-xs text-muted">
+                      {cert.issuer}
+                      {cert.note && <> · {cert.note}</>}
+                    </p>
+                  </div>
+                  <p className="shrink-0 text-sm tabular-nums text-muted">{cert.date}</p>
                 </li>
               ))}
             </ul>

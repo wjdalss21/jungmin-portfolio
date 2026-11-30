@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import WorkDetailBody from '@/components/WorkDetailBody'
 import { useLang } from '@/i18n/useLang'
 import HeroSection from './Home/HeroSection'
-import HighlightsBand from './Home/HighlightsBand'
 import AboutSection from './Home/AboutSection'
 import ProjectsSection from './Home/ProjectsSection'
 import ResearchSection from './Home/ResearchSection'
@@ -26,7 +25,6 @@ export default function PrintPage() {
   return (
     <div className="print-doc">
       <HeroSection />
-      <HighlightsBand />
       <AboutSection />
       <ProjectsSection />
       <ResearchSection />
