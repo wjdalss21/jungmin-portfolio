@@ -60,6 +60,7 @@ export const WORKS_EN: Work[] = [
     tags: ['Multimodal AI', 'LangGraph', 'Service planning'],
     cover: { tone: 'accent', image: img('infit-home.png'), imageAlt: 'IN-Fit home screen' },
     featured: true,
+    liveUrl: 'https://infit-ten.vercel.app/',
       detail: {
       overview: [
         'Brands choosing influencers tend to rely on narrow metrics like follower counts and views. Numbers alone cannot tell whether a creator’s tone actually fits the brand, so we planned a multimodal AI agent that reads images and video as well as text.',
