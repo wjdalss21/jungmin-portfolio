@@ -16,35 +16,36 @@ export const WORKS_EN: Work[] = [
     featured: true,
     detail: {
       overview: [
-        'MITHRIL is a Stellar& AI video platform that turns web novels, webtoons, and comics into short-form animation drafts such as trailers or series. It guides production step by step: story analysis, script, characters, direction, storyboard, video, and final cut.',
-        'As an AI content planning intern, I analyzed reader reactions to source works, researched generative video tools and prompt trends, and ran the production flow myself with real titles to find improvements. Since it has not launched, numbers and detailed features are limited to what can be shared.',
+        'MITHRIL is a Stellar& AI video platform that turns web novels, webtoons, and comics into short-form animation drafts such as trailers or series.',
+        'As an AI content planning intern, I took part in feature planning during development and proposed a path to create video from your own IP characters without a source work, which was added to the product. I also ran prompt experiments with video models, compared competing tools, and tested trailer conversion quality. Since it has not launched, this covers only what can be shared.',
       ],
       problem: [
-        'Adapting a web novel IP into video takes significant time and money at every stage: adaptation, character design, direction, and production.',
-        'Generative video tools cut costs, but characters can look different from shot to shot or drift from the original mood.',
+        'The existing process required a web novel source to make a video, so users without one could not use the tool.',
+        'The quality of compressing a web novel into a short trailer varied widely with how the prompt was built.',
       ],
       approachTitle: 'My role',
       approach: [
-        { title: 'Reader reaction analysis', body: 'Analyzed reader reactions to source works and their adaptations to identify what readers care about most when a story moves to video.' },
-        { title: 'Prompt and AI video trend research', body: 'Researched generative video tools such as Seedance and Higgsfield and how prompts are written, and organized the findings for production.' },
-        { title: 'Content experiments', body: 'Ran the flow myself with real titles, from character setup to shot-by-shot video generation, and compared the results.' },
-        { title: 'Production flow review', body: 'Used each step and its outputs, then documented and shared improvements such as character consistency and keeping the original mood.' },
+        { title: 'Proposed the IP character video path', body: 'Proposed a path from setting up your own IP character to generating video, with no source work needed. I helped refine the four-step pipeline on the principle that people without video production skills should be able to use it right away.' },
+        { title: 'Trailer conversion quality tests', body: 'Tested trailer conversion quality with Gemini, researched and compared shared prompt examples, and documented how to get the intended tone.' },
+        { title: 'Video model and competitor comparison', body: 'Ran prompt-level experiments with video models such as Higgsfield and Seedance 2.5 as a team, and compared five competing tools (Higgsfield, LTX Studio, Toonkit, and others) to set situational criteria together.' },
+        { title: 'Pipeline redesign', body: 'Took part in redesigning the trailer adaptation pipeline from a bottom-up to a top-down structure.' },
       ],
-      flow: ['Story analysis', 'Script', 'Characters', 'Direction', 'Storyboard', 'Video', 'Final cut'],
+      flow: ['Story adaptation', 'Characters and items', 'Image generation', 'Video generation'],
+      tools: ['Gemini', 'Higgsfield', 'Seedance 2.5'],
       gallery: [
-        { src: img('mithril-landing.webp'), caption: 'Start screen. Choose between two modes: a trailer or a series from the source work.' },
-        { src: img('mithril-video.webp'), caption: 'Video step. Generate a clip for each shot from the approved storyboard, with an editable prompt per shot.' },
-        { src: img('mithril-create.webp'), caption: 'Video generation. Call a character with @ in the prompt to keep the same look across videos.' },
+        { src: img('mithril-landing.webp'), caption: 'Start screen. Choose how to create from a source work: a trailer or a series.' },
+        { src: img('mithril-video.webp'), caption: 'Video step of trailer production. Generate a clip for each shot from the approved storyboard, with an editable prompt per shot.' },
+        { src: img('mithril-create.webp'), caption: 'IP character video. Set up a character without a source work, then call it with @ in the prompt to generate video.' },
       ],
       results: [
-        'Organized reader reaction analysis and prompt and trend research as references for production planning',
-        'Ran character and video generation experiments with real titles and shared improvements to the production flow',
+        'The IP character video feature I proposed was added to the product, expanding the ways to start from one (story adaptation) to two',
+        'Set situational criteria by comparing five competing tools (team)',
       ],
       retrospective: [
-        'I learned that with AI video, splitting production into steps that keep the original mood and characters consistent matters more than getting it right in one shot.',
+        'During quality tests, I over-corrected many errors at once and made the results worse. Since then, I split improvements into small units and verify them one at a time.',
       ],
     },
-    },
+  },
   {
     slug: 'infit',
     kind: 'project',
@@ -159,19 +160,19 @@ export const WORKS_EN: Work[] = [
           body: 'Built a vector knowledge base of exhibits and a RAG pipeline that adjusts depth and vocabulary to the visitor profile.',
         },
         {
-          title: 'Feedback collection',
-          body: 'Collected written reviews from visitors who used the prototype.',
+          title: 'Docent review collection',
+          body: 'Collected 7,658 docent tour reviews (2019.10 to 2025.09) for six major museums from Myrealtrip, then refined them to 3,071 using predefined inclusion and exclusion criteria and cross-checks by two researchers.',
         },
         {
           title: 'Topic modeling',
-          body: 'Used BERTopic to structure the reviews into core attributes of the user experience.',
+          body: 'Derived topics with BERTopic on Ko-SRoBERTa embeddings and chose four topics by combining coherence and diversity scores with qualitative review. An LLM named each topic using a TCREI-structured prompt, and researchers confirmed the names.',
         },
         {
           title: 'UX improvements',
-          body: 'Discussed the derived attributes with the team and turned them into improvement directions.',
+          body: 'Mapped the four experience attributes (artwork background, delivery style, meaning and symbolism, difficulty and perspective) to the UX Honeycomb model and proposed a three-stage design direction for digital docents: setup, content, and expansion.',
         },
       ],
-      flow: ['Knowledge base', 'RAG explanations', 'User reviews', 'BERTopic analysis', 'UX improvements'],
+      flow: ['Knowledge base', 'RAG explanations', 'Docent reviews', 'BERTopic analysis', 'UX improvements'],
       stack: [
         {
           name: 'LangChain, RAG',
@@ -201,6 +202,7 @@ export const WORKS_EN: Work[] = [
       results: [
         'Presented at the Korea Society of IT Services Fall Conference (2025.11)',
         'Published in the Journal of Information Technology Services as first author (2026.08)',
+        'Derived four experience attributes from 3,071 docent reviews and proposed a design direction for digital docents',
       ],
       retrospective: [
         'I learned that validating the technology and validating the experience are separate steps.',
@@ -277,7 +279,7 @@ export const WORKS_EN: Work[] = [
         'Fan reactions scattered across communities needed to become structured insight.',
       ],
       approach: [
-        { title: 'UGC collection', body: 'Collected reviews and community posts about originals and their adaptations.' },
+        { title: 'UGC collection', body: 'Collected about 10,000 reviews and community posts about originals and their adaptations, and analyzed about 3,000 after preprocessing.' },
         { title: 'Sentiment analysis', body: 'Compared sentiment before and after adaptation and extracted keywords.' },
         { title: 'Engagement points', body: 'Grouped reactions by element: characters, story, art, and music.' },
       ],
@@ -384,7 +386,7 @@ export const WORKS_EN: Work[] = [
         'Designed an agent flow from guided dialogue to evidence-based course recommendation (team)',
       ],
       retrospective: [
-        'Rather than asking users to write good questions, a dialogue structure that gathers the needed information for them fits middle-aged users better.',
+        'I formed the hypothesis that a dialogue structure that gathers the needed information fits middle-aged users better than asking them to write good questions. We did not test it with real users; that is the next step.',
       ],
     },
   },
