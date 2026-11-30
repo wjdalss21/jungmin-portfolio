@@ -20,10 +20,14 @@ interface WhyFaceProps {
   // 값이 바뀔 때마다 놀란 표정 반응
   reactKey: number
   scrollProgress: MotionValue<number>
+  // 글자 크기 클래스 (배치 위치에 따라 조절)
+  sizeClass?: string
 }
 
 // "Why?" 워드마크. W 위의 두 눈이 깜빡이고 커서를 따라봄
-export default function WhyFace({ reactKey, scrollProgress }: WhyFaceProps) {
+const DEFAULT_SIZE = 'text-[5.75rem] sm:text-[9rem] lg:text-[11.5rem]'
+
+export default function WhyFace({ reactKey, scrollProgress, sizeClass = DEFAULT_SIZE }: WhyFaceProps) {
   const reduce = useReducedMotion()
   const [scope, animate] = useAnimate<HTMLParagraphElement>()
   const eyesRef = useRef<HTMLSpanElement>(null)
@@ -91,7 +95,7 @@ export default function WhyFace({ reactKey, scrollProgress }: WhyFaceProps) {
       ref={scope}
       aria-hidden="true"
       style={reduce ? undefined : { y, opacity }}
-      className="font-display text-[5.75rem] font-semibold leading-[0.9] tracking-[-0.03em] text-[#464B71] sm:text-[9rem] lg:text-[11.5rem] dark:text-[#F2F2ED]"
+      className={`font-display font-semibold leading-[0.9] tracking-[-0.03em] text-ink ${sizeClass}`}
     >
       {LETTERS.map((letter, i) => (
         <span key={letter} className="relative inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] pt-[0.3em] -mt-[0.3em]">
@@ -113,7 +117,7 @@ export default function WhyFace({ reactKey, scrollProgress }: WhyFaceProps) {
               {[0, 1].map((eye) => (
                 <motion.span
                   key={eye}
-                  className="why-eye block h-[0.13em] w-[0.1em] rounded-full bg-[#464B71] dark:bg-[#F2F2ED]"
+                  className="why-eye block h-[0.13em] w-[0.1em] rounded-full bg-ink"
                   initial={reduce ? false : { scaleY: 0, opacity: 0 }}
                   animate={{ scaleY: 1, opacity: 1 }}
                   transition={{ duration: 0.35, delay: 0.9, ease: EASE }}
@@ -124,7 +128,7 @@ export default function WhyFace({ reactKey, scrollProgress }: WhyFaceProps) {
         </span>
       ))}
       <motion.span
-        className="why-mark inline-block origin-bottom text-[#2FD8BE]"
+        className="why-mark inline-block origin-bottom text-accent"
         initial={reduce ? false : { y: '-70%', rotate: -30, opacity: 0 }}
         animate={{ y: 0, rotate: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.45 }}

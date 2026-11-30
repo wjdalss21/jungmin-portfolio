@@ -3,7 +3,7 @@ import Reveal from '@/components/Reveal'
 import { useLang } from '@/i18n/useLang'
 
 // Hero 바로 아래 핵심 이력 띠 (현재, 수상, 자격 순서)
-const TONES = ['bg-[#464B71] text-[#F2F2ED]', 'bg-[#7CD5C7] text-[#262A40]', 'bg-surface text-ink']
+const TONES = ['bg-deep text-white', 'bg-tint text-tint-ink', 'bg-surface text-ink']
 const ICONS = [Briefcase, Trophy, Certificate]
 
 export default function HighlightsBand() {

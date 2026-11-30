@@ -16,13 +16,14 @@ export const PROFILE_EN: ProfileContent = {
   ],
   highlights: [
     { label: 'Now', value: 'AI Content Intern, Stellar&' },
-    { label: 'Award', value: 'Grand Prize, IN-Fit' },
+    { label: 'Awards', value: 'Grand Prize, Excellence Award, Hackathon Award' },
     { label: 'Certified', value: 'SQLD, ADsP' },
   ],
   aboutTitle: ['I start by understanding', '“why build this?”'],
   aboutParagraphs: [
     'Whatever project or task I take on, I first try to understand why it needs to be done and how the whole flow fits together. Then I ask where I can contribute within that flow before I start moving.',
     'My conviction that generative AI can change how content is made began when I made my first video with HeyGen on an AI human project. At Stellar&, working on a platform that adapts web novels into AI video, I started by understanding why the service was needed, then found my part in analyzing reader reactions and running content experiments.',
+    'Work that started this way led to a conference Grand Prize (IN-Fit), a contest Excellence Award (AI learning agent for middle-aged adults), and a first-author journal paper (docent UX study).',
   ],
   metrics: [
     { value: '4', label: 'Projects planned' },
@@ -125,7 +126,7 @@ export const PROFILE_EN: ProfileContent = {
   ],
   awards: [
     { title: 'IN-Fit, Grand Prize', issuer: 'Korea Digital Industry Society & Korea Smart Media Society', date: '2026.04' },
-    { title: 'AI learning agent for middle-aged adults, Excellence Award', issuer: 'Yonsei University Community Experiential Learning Contest', date: '2025.12' },
+    { title: 'AI learning agent for middle-aged adults, Excellence Award', issuer: 'Yonsei University Community Experiential Learning Contest', date: '2025.12', highlight: true },
     { title: 'Hotel recommendation AI chatbot, Service Track Award', issuer: 'Kensington College of Business Hackathon', date: '2025.08' },
   ],
   certificates: [

@@ -16,13 +16,14 @@ export const PROFILE_KO: ProfileContent = {
   ],
   highlights: [
     { label: '현재', value: '스텔라앤 AI 콘텐츠 기획 인턴' },
-    { label: '수상', value: 'IN-Fit 학술대회 대상' },
+    { label: '수상', value: '학회 대상, 공모전 우수상, 해커톤 수상' },
     { label: '자격', value: 'SQLD, ADSP' },
   ],
   aboutTitle: ['“왜 만들어야 하는가”부터', '이해하고 시작합니다'],
   aboutParagraphs: [
     '어떤 프로젝트나 일을 맡든, 먼저 이 일을 왜 해야 하는지와 전체 흐름을 파악하려고 노력해왔습니다. 그 흐름 안에서 내가 어떤 기여를 할 수 있는지를 먼저 고민한 뒤 움직이는 사람이 되고자 합니다.',
     '생성형 AI가 콘텐츠 제작 방식을 바꿀 수 있다는 확신은 AI 휴먼 프로젝트에서 헤이젠으로 첫 영상을 만들며 시작됐습니다. 스텔라앤에서 웹소설을 AI 비디오로 각색하는 플랫폼에 참여할 때도 이 서비스가 왜 필요한지부터 이해하려 했고, 독자 반응 데이터 분석과 콘텐츠 실험에서 제가 기여할 몫을 찾았습니다.',
+    '이렇게 시작한 작업은 학회 대상(IN-Fit), 공모전 우수상(중·장년 AI 교육 추천 에이전트), 주저자 학술지 논문(도슨트 UX 연구)으로 이어졌습니다.',
   ],
   metrics: [
     { value: '4', label: '기획 참여 프로젝트' },
@@ -129,7 +130,7 @@ export const PROFILE_KO: ProfileContent = {
 
   awards: [
     { title: 'IN-Fit, 대상', issuer: '한국디지털산업학회 & 한국스마트미디어학회', date: '2026.04' },
-    { title: '중·장년 AI 교육 추천 에이전트, 우수상', issuer: '연세대학교 지역사회 경험학습 공모전', date: '2025.12' },
+    { title: '중·장년 AI 교육 추천 에이전트, 우수상', issuer: '연세대학교 지역사회 경험학습 공모전', date: '2025.12', highlight: true },
     {
       title: '호텔 추천 AI 챗봇, Service 분야 수상',
       issuer: 'Kensington College of Business Hackathon',

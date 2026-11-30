@@ -48,7 +48,7 @@ function Block({
   return (
     <Reveal className={`grid gap-4 border-t border-line/10 py-10 md:grid-cols-12 md:gap-8 md:py-12 ${className}`}>
       <h2 data-toc className="flex scroll-mt-24 items-center gap-3 self-start text-lg font-bold tracking-tight text-ink md:col-span-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mint/25 text-accent-ink">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-tint text-accent-ink">
           <IconCmp size={20} weight="duotone" aria-hidden="true" />
         </span>
         {title}

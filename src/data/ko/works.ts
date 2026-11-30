@@ -307,6 +307,7 @@ export const WORKS_KO: Work[] = [
     award: '우수상',
     tags: ['AI 에이전트', '추천', '사회문제'],
     cover: { tone: 'accent' },
+    featured: true,
     contribution: null,
     detail: {
       overview: [

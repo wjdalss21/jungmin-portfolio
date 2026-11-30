@@ -28,7 +28,14 @@ export default function CredentialsSection() {
             {/* 날짜 칸은 가장 긴 날짜 폭에 맞춰 늘어나고(max-content), subgrid로 모든 줄의 제목 시작점을 맞춤 */}
             <ol className="mt-6 grid grid-cols-[max-content_1fr] gap-x-5 divide-y divide-line/10 border-y border-line/10 md:gap-x-8">
               {profile.awards.map((award) => (
-                <li key={award.title} className="col-span-2 grid grid-cols-subgrid items-baseline py-6">
+                <li
+                  key={award.title}
+                  className={`col-span-2 grid grid-cols-subgrid items-baseline py-6 ${
+                    // 강조 행: 음수 여백과 같은 크기의 안쪽 여백으로 정렬은 유지한 채 배경만 넓힘
+                    award.highlight ? 'relative -mx-4 my-2 rounded-2xl border-0 bg-tint px-4' : ''
+                  }`}
+                >
+                  {award.highlight && <span className="shine-border" aria-hidden="true" />}
                   <span className="whitespace-nowrap font-display text-xl font-semibold tabular-nums text-accent sm:text-2xl md:text-3xl">
                     {award.date}
                   </span>
@@ -69,7 +76,7 @@ export default function CredentialsSection() {
                   {act.details && (
                     <ul className="mt-5 grid gap-x-8 gap-y-5 md:grid-cols-2">
                       {act.details.map((d) => (
-                        <li key={d.label} className="border-l-2 border-mint pl-4">
+                        <li key={d.label} className="border-l-2 border-accent/40 pl-4">
                           <p className="font-semibold text-ink">{d.label}</p>
                           <p className="mt-1.5 text-sm leading-relaxed">{d.body}</p>
                         </li>

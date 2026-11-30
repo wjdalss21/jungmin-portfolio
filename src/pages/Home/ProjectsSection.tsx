@@ -18,16 +18,6 @@ import { workPath } from '@/data/content'
 import { useLang } from '@/i18n/useLang'
 import type { Work, WorkCategory } from '@/types'
 
-// 대표 프로젝트: 넓은 칸과 좁은 칸이 줄마다 엇갈리는 비대칭 그리드
-const FEATURED_LAYOUT = [
-  'lg:col-span-7',
-  'lg:col-span-5',
-  'lg:col-span-5',
-  'lg:col-span-7',
-  'lg:col-span-7',
-  'lg:col-span-5',
-]
-
 const FILTERS: { key: 'all' | WorkCategory; icon: Icon }[] = [
   { key: 'all', icon: SquaresFour },
   { key: 'ai', icon: Robot },
@@ -54,29 +44,41 @@ function WorkMeta({ work }: { work: Work }) {
 
 function FeaturedCard({ work }: { work: Work }) {
   const { t } = useLang()
+  // 한 줄에 프로젝트 하나: 왼쪽 커버(이중 테두리) + 오른쪽 설명. 모바일은 커버 위, 설명 아래
   const body = (
-    <>
+    <div className="grid items-center gap-6 md:grid-cols-12 md:gap-10">
       {/* 이중 테두리: 바깥 껍데기(22px) 안에 커버(16px), 간격 6px로 모서리를 동심원으로 맞춤 */}
-      <div className="rounded-[22px] bg-line/[0.04] p-1.5 ring-1 ring-inset ring-line/10 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-1 group-hover:shadow-[0_28px_60px_-30px_rgb(70_75_113/0.5)]">
-        <WorkCover work={work} size="lg" className="h-52 w-full sm:h-64 md:h-80 lg:h-[22rem]" />
+      <div className="rounded-[22px] bg-line/[0.04] p-1.5 ring-1 ring-inset ring-line/10 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-1 group-hover:shadow-[0_28px_60px_-30px_rgb(0_60_160/0.45)] md:col-span-7">
+        <WorkCover work={work} size="lg" className="h-52 w-full sm:h-64 md:h-72 lg:h-80" />
       </div>
-      <div className="mt-5 flex items-start justify-between gap-4">
-        <div>
-          <WorkMeta work={work} />
-          <h3 className="mt-2 text-xl font-bold tracking-tight text-ink md:text-2xl">{work.title}</h3>
-          <p className="mt-2 max-w-[48ch] leading-relaxed">{work.summary}</p>
+      <div className="md:col-span-5">
+        <WorkMeta work={work} />
+        <h3 className="mt-3 text-2xl font-bold tracking-tight text-ink md:text-3xl">{work.title}</h3>
+        <p className="mt-3 leading-relaxed">{work.summary}</p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {work.tags.map((tag) => (
+            <Badge key={tag}>{tag}</Badge>
+          ))}
         </div>
-        {work.isPrivate ? (
-          <LockSimple size={22} className="mt-1 shrink-0 text-muted" aria-label={t.projects.private} />
-        ) : (
-          <ArrowUpRight
-            size={22}
-            className="mt-1 shrink-0 text-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        )}
+        <p className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink">
+          {work.isPrivate ? (
+            <>
+              <LockSimple size={16} aria-hidden="true" />
+              {t.projects.private}
+            </>
+          ) : (
+            <>
+              {t.projects.view}
+              <ArrowUpRight
+                size={16}
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </>
+          )}
+        </p>
       </div>
-    </>
+    </div>
   )
 
   if (work.isPrivate || !work.detail) return <div>{body}</div>
@@ -118,9 +120,9 @@ export default function ProjectsSection() {
           <p className="mt-4 max-w-[60ch] text-lg">{t.projects.intro}</p>
         </Reveal>
 
-        <div className="mt-10 grid gap-x-8 gap-y-12 md:mt-14 md:gap-y-16 lg:grid-cols-12">
-          {featured.map((work, i) => (
-            <Reveal key={work.slug} delay={(i % 2) * 0.08} className={FEATURED_LAYOUT[i] ?? 'lg:col-span-6'}>
+        <div className="mt-10 divide-y divide-line/10 md:mt-14">
+          {featured.map((work) => (
+            <Reveal key={work.slug} className="py-10 first:pt-0 md:py-14">
               <FeaturedCard work={work} />
             </Reveal>
           ))}

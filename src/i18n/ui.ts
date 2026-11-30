@@ -23,6 +23,7 @@ export const UI = {
       more: '그 밖의 프로젝트',
       filters: { all: '전체', ai: 'AI 서비스', data: '데이터 분석', ux: 'UX 리서치' },
       private: '비공개',
+      view: '자세히 보기',
     },
     research: {
       title: '연구와 발표',
@@ -86,6 +87,7 @@ export const UI = {
       more: 'More Projects',
       filters: { all: 'All', ai: 'AI Services', data: 'Data Analysis', ux: 'UX Research' },
       private: 'Private',
+      view: 'View details',
     },
     research: {
       title: 'Research & Talks',

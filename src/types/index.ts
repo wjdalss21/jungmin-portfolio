@@ -110,6 +110,8 @@ export interface Credential {
   note?: string
   // 경력 항목에서 실제로 맡은 일을 소제목 + 설명으로 나열
   details?: CredentialDetail[]
+  // 수상 목록에서 강조 표시
+  highlight?: boolean
 }
 
 export interface SkillGroup {
