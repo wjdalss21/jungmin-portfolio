@@ -12,6 +12,7 @@ export default function Navbar() {
 
   const navItems = [
     { label: t.nav.about, href: '/#about' },
+    { label: t.nav.competencies, href: '/#competencies' },
     { label: t.nav.projects, href: '/#projects' },
     { label: t.nav.research, href: '/#research' },
     { label: t.nav.skills, href: '/#skills' },
