@@ -36,14 +36,14 @@ export const WORKS_EN: Work[] = [
         'The evaluation framework is built on the three factors of Source Credibility Theory (Ohanian, 1990): expertise, trustworthiness, and attractiveness. Seven specialized agents run in sequence, from candidate discovery to the final score.',
       ],
       problem: [
-        'Existing platforms such as HypeAuditor, Upfluence, and Mafia-X focus on quantitative metrics like followers, views, and engagement rate, missing context and quality.',
-        'None of them let AI analyze the actual video, text, and images to judge brand fit.',
-        'The final call still depends on a marketer reviewing content by hand.',
+        'Comparing public materials from major platforms such as HypeAuditor, Upfluence, and Mafia-X, most features centered on quantitative metrics like followers, views, and engagement rate.',
+        'I could not find, in public materials, a feature that analyzes video, text, and images together to judge brand fit.',
+        'As a result, the final call often depends on a marketer reviewing content by hand.',
       ],
       approach: [
         {
           title: 'Problem definition',
-          body: 'Compared four platforms in Korea and abroad and defined “no qualitative content evaluation” as the core gap.',
+          body: 'Compared the public features of four platforms in Korea and abroad and defined qualitative content evaluation as the open gap.',
         },
         {
           title: 'Evaluation design',
@@ -91,7 +91,7 @@ export const WORKS_EN: Work[] = [
       ],
       results: [
         'Grand Prize, Korea Digital Industry Society & Korea Smart Media Society joint conference (2026.04)',
-        'Proposed an evaluation model that shifts influencer selection from raw metrics to content quality',
+        'Proposed an evaluation model that shifts influencer selection from raw metrics to content quality (validating recommendation accuracy is future work)',
       ],
       retrospective: [
         'I hesitated, wondering if I was the only one who saw the problem. I learned that speaking up when a project drifts from its purpose is part of a planner’s job.',
@@ -118,7 +118,7 @@ export const WORKS_EN: Work[] = [
       detail: {
       overview: [
         'Unlike a traditional audio guide that reads the same script for every artwork, we planned a LangChain and RAG docent AI that adjusts its explanation to each visitor’s interests and background.',
-        'The presentation went well, but “the technology works” and “users feel it is a good experience” are different questions. Nobody asked me to, but I carried that question into a follow-up study.',
+        'After the presentation, I judged that “the technology works” and “users feel it is a good experience” had to be checked separately, so I analyzed the user experience in a follow-up study.',
       ],
       problem: [
         'Existing audio guides give every visitor the same explanation.',
@@ -176,7 +176,7 @@ export const WORKS_EN: Work[] = [
       retrospective: [
         'I learned that validating the technology and validating the experience are separate steps.',
         'Taking my own question all the way to a published study made “why” the first thing I ask in every project.',
-        'This research now continues in MUSE, a personal project that builds the docent as a real service.',
+        'The research prototype was a team build on LangChain and RAG; I later extended the problem it raised into MUSE, a separate Claude-based web service built as a personal project.',
       ],
     },
   },
@@ -185,7 +185,7 @@ export const WORKS_EN: Work[] = [
     kind: 'project',
     title: 'AI content SNS experiment: Byeolsu and Arin',
     summary:
-      'Ran three AI content formats myself and found that what splits reactions is viewer taste, not whether it is AI.',
+      'Ran three AI content formats myself and observed that high views did not turn into follows.',
     period: '2025 - 2026',
     team: 'Stellar&',
     role: 'Content planning, trend research',
@@ -193,7 +193,11 @@ export const WORKS_EN: Work[] = [
     tags: ['Seedance 2.5', 'Short-form', 'Trend research'],
     cover: { tone: 'paper' },
     featured: true,
-      detail: {
+      links: [
+      { label: 'Byeolsu reel (Instagram)', url: 'https://www.instagram.com/reel/DdGe27uiqEh/' },
+      { label: 'Arin account (Instagram)', url: 'https://www.instagram.com/stelland_arin/' },
+    ],
+    detail: {
       overview: [
         'I ran three content lines and compared reactions: “Byeolsu” for office workers in their 20s and 30s, “Arin,” an IP character for a global audience, and the emerging live-action AI drama format.',
       ],
@@ -212,7 +216,7 @@ export const WORKS_EN: Work[] = [
       ],
       results: [
         'A single Byeolsu video peaked at 143K views',
-        'High views but low follower conversion showed that reactions depend on matching viewer taste, not on whether content is AI-made',
+        'Follower conversion was low relative to views. Target, topic, and format differed across content, so the effect of AI itself could not be isolated.',
       ],
       retrospective: [
         'Views measure curiosity, follows measure expectation. In the next experiment I want to design for conversion from the start.',
@@ -231,7 +235,8 @@ export const WORKS_EN: Work[] = [
     venue: 'Industry project with Stellar&',
     tags: ['UGC', 'Sentiment analysis', 'OSMU'],
     cover: { tone: 'navy' },
-      detail: {
+      featured: true,
+    detail: {
       overview: [
         'We analyzed reviews and community posts to learn where audiences feel satisfied or let down when web novels and webtoons are adapted into animation or drama. Only publicly shareable parts are included here.',
       ],
@@ -246,8 +251,8 @@ export const WORKS_EN: Work[] = [
       ],
       flow: ['UGC collection', 'Sentiment analysis', 'Element grouping', 'Competitor comparison', 'Recommendations'],
       results: [
-        'Early sentiment is driven largely by character visuals and voice casting',
-        'Existing fans react to story faithfulness, while newcomers respond to world-building and growth arcs',
+        'Early reactions frequently mentioned character visuals and voice casting alongside positive or negative sentiment (an observed pattern, not a tested cause)',
+        'Existing fans tended to react to story faithfulness, while newcomers responded more to world-building and growth arcs',
       ],
       retrospective: [
         'In industry work, results feed directly into decisions, so clarity of delivery matters as much as accuracy.',
@@ -290,31 +295,65 @@ export const WORKS_EN: Work[] = [
     kind: 'project',
     category: 'ai',
     title: 'Personalized AI learning agent for middle-aged adults',
-    summary: 'An agent that recommends learning content by digital skill level and goals, narrowing the digital divide for adults in midlife.',
+    summary:
+      'An agent that learns a middle-aged job seeker’s work history through step-by-step questions, then matches scattered public and private AI courses with a reason for each recommendation.',
     period: '2025.12',
     team: 'Jungmin Park, Seonghoe Jung, Jinseo Park, Chaeyeon Kang',
     role: 'Service planning',
     venue: 'Yonsei University Community Experiential Learning Contest',
     award: 'Excellence Award',
-    tags: ['AI agent', 'Recommendation', 'Social impact'],
+    tags: ['AI agent', 'RAG', 'Re-employment'],
     cover: { tone: 'accent' },
     featured: true,
-      detail: {
+    detail: {
       overview: [
-        'We designed an AI agent that helps middle-aged adults left behind by digital transformation find learning that matches their level.',
+        'An AI course recommendation agent that narrows the gap between the AI skills employers want and middle-aged adults facing a digital divide. This summary is based on the contest proposal.',
+        'Considering low digital literacy and the burden of writing prompts, we designed and implemented a flow that collects information through step-by-step dialogue instead of free-form questions, ending in course recommendations.',
       ],
       problem: [
-        'Existing digital education ignores age and skill level, so participation and retention are low.',
-        'Dropout rates are high in self-directed learning.',
+        'Middle-aged adults who want to keep working number 11.42 million (69.4%), a core of the labor supply (Statistics Korea, 2025), while workplaces increasingly evaluate AI skills.',
+        'AI courses exist, but they are scattered across provider-centered platforms such as Work24 and private services, with little curation matched to a person’s career.',
+        'Adults less used to searching online find it hard to pick courses connected to their own work from so much information.',
       ],
+      approachTitle: 'Recommendation Flow',
       approach: [
-        { title: 'Onboarding', body: 'A conversational interview identifies digital skills, goals, and available time.' },
-        { title: 'Personalized path', body: 'Recommends a learning path and content based on the profile.' },
-        { title: 'Retention', body: 'Tracks progress and sends encouragement to learners at risk of dropping out.' },
+        {
+          title: 'Course data',
+          body: 'Crawled AI course listings from the Ministry of Employment and Labor, Seoul 50 Plus, and private platforms, cleaned them into documents of title and description, embedded them with Ko-SRoBERTa, and stored them in a FAISS vector DB.',
+        },
+        {
+          title: 'Step-by-step intake',
+          body: 'Asks in order about previous field, main tasks, and AI experience, so users do not have to write their own questions.',
+        },
+        {
+          title: 'Profile and search',
+          body: 'An LLM summarizes the answers into a natural-language profile of background and skill level (no inference beyond what was given), which becomes the search query.',
+        },
+        {
+          title: 'Fit check and recommendation',
+          body: 'Each candidate course is checked separately against two criteria stated in the prompt; only passing courses are recommended, with title, reason, and sign-up link.',
+        },
       ],
-      flow: ['Skill check', 'Profile', 'Curriculum', 'Progress tracking', 'Re-recommend'],
-      results: ['Excellence Award, Yonsei University Community Experiential Learning Contest (2025.12)'],
-      retrospective: ['The heart of a recommender is how well it understands people, not the algorithm.'],
+      flow: ['Guided dialogue', 'Profile summary', 'Course search', 'Fit check', 'Recommendation with reasons'],
+      stack: [
+        {
+          name: 'Ko-SRoBERTa, FAISS',
+          reason: 'Needed embeddings that understand Korean course descriptions and fast similarity search',
+          usage: 'Course document embedding and candidate search',
+        },
+        {
+          name: 'LLM',
+          reason: 'To turn step-by-step answers into a searchable profile and judge course fit against set criteria',
+          usage: 'Profile summary, fit check, recommendation reasons',
+        },
+      ],
+      results: [
+        'Excellence Award, Yonsei University Community Experiential Learning Contest (2025.12)',
+        'Designed and implemented an agent flow from guided dialogue to evidence-based course recommendation',
+      ],
+      retrospective: [
+        'Rather than asking users to write good questions, a dialogue structure that gathers the needed information for them fits middle-aged users better.',
+      ],
     },
   },
   {
@@ -347,7 +386,7 @@ export const WORKS_EN: Work[] = [
         'Proposed prompting reviews right after a book is finished',
         'Designed tag-based review filters and verified-purchase badges for easier browsing and more trust',
       ],
-      retrospective: ['UI changes alone have limits for review participation; designing the motivation is the key.'],
+      retrospective: ['I formed the hypothesis that raising review participation needs designed motivation as well as UI changes. This was not tested with users.'],
     },
   },
   {
@@ -355,7 +394,7 @@ export const WORKS_EN: Work[] = [
     kind: 'project',
     category: 'data',
     title: 'Melon UGC sentiment analysis and marketing strategy',
-    summary: 'Used app review data to identify satisfaction and pain points, then derived a positioning strategy against competitors.',
+    summary: 'Analyzed app review data for satisfaction and pain points, then proposed a positioning strategy against competitors.',
     period: '2025.12',
     team: 'Jungmin Park, Giung Nam, Jin Eo',
     role: 'Data analysis, strategy',
@@ -389,7 +428,7 @@ export const WORKS_EN: Work[] = [
     slug: 'pm-accident',
     kind: 'research',
     title: 'Personal mobility (PM) accident factor analysis',
-    summary: 'Research using CCA and network analysis to identify the multidimensional traits and severity factors of PM accidents.',
+    summary: 'Research using CCA and network analysis to derive factors associated with severity by PM accident type.',
     period: '2025.05 - 2025.09',
     team: 'Jungmin Park, Jinseo Park, Minho Song, Sohyun Lee, et al.',
     role: 'Data analysis, paper writing',
@@ -399,7 +438,7 @@ export const WORKS_EN: Work[] = [
     cover: { tone: 'accent' },
       detail: {
       overview: [
-        'We analyzed Korean National Police Agency accident data on e-scooters and e-bikes with CCA and network analysis to identify what drives accident severity for each accident type.',
+        'We analyzed Korean National Police Agency accident data on e-scooters and e-bikes with CCA and network analysis to derive factors associated with severity for each accident type.',
       ],
       problem: [
         'It was unclear how PM accident factors relate to each other.',

@@ -14,7 +14,7 @@ import Reveal from '@/components/Reveal'
 import WorkCover from '@/components/WorkCover'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { workPath } from '@/data/content'
+import { FEATURED_ORDER, workPath } from '@/data/content'
 import { useLang } from '@/i18n/useLang'
 import type { Work, WorkCategory } from '@/types'
 
@@ -109,7 +109,13 @@ function MoreCard({ work }: { work: Work }) {
 
 export default function ProjectsSection() {
   const { works, t } = useLang()
-  const featured = works.filter((w) => w.kind === 'project' && w.featured)
+  const rank = (slug: string) => {
+    const i = FEATURED_ORDER.indexOf(slug)
+    return i === -1 ? FEATURED_ORDER.length : i
+  }
+  const featured = works
+    .filter((w) => w.kind === 'project' && w.featured)
+    .sort((a, b) => rank(a.slug) - rank(b.slug))
   const more = works.filter((w) => w.kind === 'project' && !w.featured)
 
   return (

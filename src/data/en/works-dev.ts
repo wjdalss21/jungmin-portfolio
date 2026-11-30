@@ -60,7 +60,7 @@ export const TALKY_OWL_EN: Work = {
     stack: [
       {
         name: 'TanStack Query',
-        reason: 'To share a cache keyed by conflict ID, avoiding duplicate requests and keeping data after refresh',
+        reason: 'To re-fetch saved results from the server by the case ID in the URL, and share requests for the same case across screens',
         usage: 'AI verdicts, case history',
       },
       {
@@ -83,20 +83,20 @@ export const TALKY_OWL_EN: Work = {
       {
         title: 'Verdicts disappeared on refresh',
         problem: 'The verdict was fetched in a parent component and passed down as props, so a refresh showed an empty screen.',
-        approach: 'Had each component call TanStack Query hooks directly, keyed by conflict ID.',
-        result: 'With a shared cache, data now shows correctly after refresh without duplicate API calls.',
+        approach: 'Had each screen re-fetch the saved verdict from the server using the case ID in the URL, sharing requests for the same case through TanStack Query. While a verdict is being generated, it re-checks up to a set number of times.',
+        result: 'After a refresh, the verdict is loaded again from the server, and components no longer request the same data twice.',
       },
       {
         title: 'Moving statistics out of the render path',
         problem: 'Category percentages were calculated in front-end hooks, repeating the math on every render and duplicating logic.',
         approach: 'Moved the percentage calculation into the API and returned only the results.',
-        result: 'Removed the render cost and clearly split responsibilities: aggregation on the back end, presentation on the front end.',
+        result: 'Removed repeated calculations and duplicated logic, and split responsibilities: aggregation on the server, presentation on the front end.',
       },
     ],
     results: [
       'Built and shipped three pages: home, case history, and AI verdict',
       'Fixed empty screens on refresh with a shared TanStack Query cache',
-      'Removed render overhead by moving statistics into the API',
+      'Moved statistics that were recalculated on the front end into the API',
     ],
     retrospective: ['Deciding where data is calculated and where it is fetched shapes how stable a screen feels.'],
   },
@@ -118,13 +118,13 @@ export const MUSE_EN: Work = {
   detail: {
     overview: [
       'Instead of a guide that reads the same script for every artwork, MUSE writes explanations that match the tone and depth each visitor picks.',
-      'It is a personal project that takes the personalized docent from my research and makes it something people can actually use.',
+      'It is a separate system from the research prototype (a team build on LangChain and RAG): I am building it alone as a Next.js and Claude web service to extend the personalization problem raised in the research.',
     ],
     problem: [
       'Every visitor has different interests and background, but there is only one explanation.',
       'AI explanations cost money per request, so repeated identical requests waste budget.',
     ],
-    approachTitle: 'Key Features (MVP)',
+    approachTitle: 'Key Features',
     approach: [
       { title: 'Artwork list', body: 'Artwork cards, search by title or artist, and QR scanning that jumps straight to a piece.' },
       {
@@ -164,16 +164,16 @@ export const MUSE_EN: Work = {
         title: 'Paying twice for the same explanation',
         problem: 'The Claude API bills per request, so asking again for the same artwork, attribute, and tone wasted money.',
         approach:
-          'Designed a docent_cache table with a composite unique key (artwork_id, attribute, tone). The Route Handler checks the cache first: on a hit it returns immediately, on a miss it calls Claude and stores the result.',
-        result: 'Caching every artwork × 3 attributes × 4 tones means repeat requests are answered instantly with no API cost.',
+          'Designed a docent_cache table with a composite unique key of four values (artwork_id, attribute, tone, level). The Route Handler checks the cache first: if found it returns immediately, otherwise it generates the explanation with Claude and stores it.',
+        result: 'Repeating the same combination returns the stored explanation, so cache hits do not call the generation API again. (Hit rate and response time were not measured separately.)',
       },
     ],
-    results: ['Built and shipped four MVP features', 'Removed API cost for repeat requests through caching'],
+    results: ['Built and deployed four key features on the web', 'Prevented repeat generation API calls for identical requests that hit the cache'],
     nextSteps: [
-      { title: 'Audio guide', body: 'Explanations are text-only today; next, Claude’s output will be converted to speech with TTS.' },
+      { title: 'Audio guide (planned)', body: 'Convert generated explanations to speech with TTS. This also needs voice generation cost, audio storage, and playback.' },
       {
-        title: 'Multilingual support',
-        body: 'Museums see many international visitors, so a language parameter will reuse the existing cache structure for translated explanations.',
+        title: 'Multilingual support (planned)',
+        body: 'Let international visitors choose a language. The cache key needs a language value so each language is stored separately.',
       },
     ],
     retrospective: ['An AI feature only lasts as a service if its cost structure is designed alongside its quality.'],

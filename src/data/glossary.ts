@@ -26,6 +26,9 @@ export const GLOSSARY: Record<Lang, Record<string, string>> = {
     'Gemini API': 'Google의 생성형 AI 모델을 호출하는 API입니다.',
     'Claude API': 'Anthropic의 생성형 AI 모델 Claude를 호출하는 API입니다.',
     'NextAuth(Kakao)': 'Next.js 로그인 라이브러리로 카카오 계정 로그인을 구현했습니다.',
+    FAISS: '대량의 벡터 중 비슷한 것을 빠르게 찾아 주는 유사도 검색 라이브러리입니다.',
+    'Ko-SRoBERTa': '한국어 문장의 의미를 벡터로 바꿔 주는 임베딩 모델입니다.',
+    LLM: '대규모 언어 모델. 글을 이해하고 생성하는 AI 모델입니다.',
   },
   en: {
     RAG: 'Retrieval-augmented generation: the AI looks up relevant documents first and answers from them.',
@@ -51,5 +54,8 @@ export const GLOSSARY: Record<Lang, Record<string, string>> = {
     'Gemini API': 'An API for calling Google’s generative AI models.',
     'Claude API': 'An API for calling Anthropic’s generative AI model, Claude.',
     'NextAuth(Kakao)': 'A Next.js auth library, used here for Kakao account login.',
+    FAISS: 'A library for fast similarity search over large sets of vectors.',
+    'Ko-SRoBERTa': 'An embedding model that turns Korean sentences into meaning vectors.',
+    LLM: 'Large language model: AI that understands and generates text.',
   },
 }
