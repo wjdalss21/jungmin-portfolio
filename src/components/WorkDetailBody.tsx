@@ -244,13 +244,14 @@ export default function WorkDetailBody({ work }: { work: Work }) {
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ type: 'spring', stiffness: 120, damping: 22 }}
                   style={{ transformPerspective: 1200 }}
+                  className={g.portrait ? 'mx-auto w-full max-w-sm' : undefined}
                 >
                   <img
                     src={g.src}
                     alt={g.caption}
                     loading="lazy"
                     width={1600}
-                    height={stacked ? 1000 : 1200}
+                    height={g.portrait ? 1800 : stacked ? 1000 : 1200}
                     className={
                       stacked
                         ? 'h-auto w-full rounded-card bg-surface p-2 ring-1 ring-line/10 md:p-4'

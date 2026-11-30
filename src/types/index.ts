@@ -26,6 +26,8 @@ export interface StackItem {
 export interface GalleryImage {
   src: string
   caption: string
+  // 세로 이미지는 폭을 좁혀 가운데 정렬
+  portrait?: boolean
 }
 
 export interface Publication {

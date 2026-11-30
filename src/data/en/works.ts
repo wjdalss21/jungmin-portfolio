@@ -7,14 +7,43 @@ export const WORKS_EN: Work[] = [
     slug: 'mithril',
     kind: 'project',
     title: 'MITHRIL',
-    summary: 'A platform that adapts web novels into AI video. Details will be shared after launch.',
+    summary: 'An AI video platform that turns web novels and webtoons into short-form animation drafts. It has not launched yet, so this covers my contribution within what can be shared.',
     period: '2026.07 - 2026.10',
     team: 'Stellar&',
     role: 'AI Content Planning Intern',
     tags: ['AI video', 'Web novels', 'Service planning'],
     cover: { tone: 'navy', image: img('mithril-home.webp'), imageAlt: 'MITHRIL creation mode selection screen', imagePosition: 'left top' },
-    isPrivate: true,
     featured: true,
+    detail: {
+      overview: [
+        'MITHRIL is a Stellar& AI video platform that turns web novels, webtoons, and comics into short-form animation drafts such as trailers or series. It guides production step by step: story analysis, script, characters, direction, storyboard, video, and final cut.',
+        'As an AI content planning intern, I analyzed reader reactions to source works, researched generative video tools and prompt trends, and ran the production flow myself with real titles to find improvements. Since it has not launched, numbers and detailed features are limited to what can be shared.',
+      ],
+      problem: [
+        'Adapting a web novel IP into video takes significant time and money at every stage: adaptation, character design, direction, and production.',
+        'Generative video tools cut costs, but characters can look different from shot to shot or drift from the original mood.',
+      ],
+      approachTitle: 'My role',
+      approach: [
+        { title: 'Reader reaction analysis', body: 'Analyzed reader reactions to source works and their adaptations to identify what readers care about most when a story moves to video.' },
+        { title: 'Prompt and AI video trend research', body: 'Researched generative video tools such as Seedance and Higgsfield and how prompts are written, and organized the findings for production.' },
+        { title: 'Content experiments', body: 'Ran the flow myself with real titles, from character setup to shot-by-shot video generation, and compared the results.' },
+        { title: 'Production flow review', body: 'Used each step and its outputs, then documented and shared improvements such as character consistency and keeping the original mood.' },
+      ],
+      flow: ['Story analysis', 'Script', 'Characters', 'Direction', 'Storyboard', 'Video', 'Final cut'],
+      gallery: [
+        { src: img('mithril-landing.webp'), caption: 'Start screen. Choose between two modes: a trailer or a series from the source work.' },
+        { src: img('mithril-video.webp'), caption: 'Video step. Generate a clip for each shot from the approved storyboard, with an editable prompt per shot.' },
+        { src: img('mithril-create.webp'), caption: 'Video generation. Call a character with @ in the prompt to keep the same look across videos.' },
+      ],
+      results: [
+        'Organized reader reaction analysis and prompt and trend research as references for production planning',
+        'Ran character and video generation experiments with real titles and shared improvements to the production flow',
+      ],
+      retrospective: [
+        'I learned that with AI video, splitting production into steps that keep the original mood and characters consistent matters more than getting it right in one shot.',
+      ],
+    },
     },
   {
     slug: 'infit',
@@ -189,9 +218,9 @@ export const WORKS_EN: Work[] = [
     period: '2025 - 2026',
     team: 'Stellar&',
     role: 'Content planning, trend research',
-    award: 'Top video 143K views',
-    tags: ['Seedance 2.5', 'Short-form', 'Trend research'],
-    cover: { tone: 'paper' },
+    award: 'Byeolsu 160K views',
+    tags: ['Prompt trend research', 'AI content & short-form trend research'],
+    cover: { tone: 'paper', image: img('sns-byeolsu.webp'), imageAlt: 'Byeolsu reel screen', imagePosition: 'center 35%' },
     featured: true,
       links: [
       { label: 'Byeolsu reel (Instagram)', url: 'https://www.instagram.com/reel/DdGe27uiqEh/' },
@@ -214,8 +243,11 @@ export const WORKS_EN: Work[] = [
           usage: 'Character short-form and live-action drama videos',
         },
       ],
+      gallery: [
+        { src: img('sns-byeolsu.webp'), caption: 'Byeolsu reel. Posts from an anonymous office-worker community, shown alongside cute character video.', portrait: true },
+      ],
       results: [
-        'A single Byeolsu video peaked at 143K views',
+        '160K total views from Byeolsu content alone, with no paid ads (top single video 143K)',
         'Follower conversion was low relative to views. Target, topic, and format differed across content, so the effect of AI itself could not be isolated.',
       ],
       retrospective: [
@@ -266,7 +298,7 @@ export const WORKS_EN: Work[] = [
     title: 'Review-based hotel recommendation AI chatbot',
     summary: 'A chatbot that breaks guest reviews into attributes and recommends hotels with evidence, from natural-language questions.',
     period: '2025.08',
-    team: 'Jungmin Park, Subin Ju',
+    team: 'Jungmin Park, Subin Ju, and a teammate from Brunei',
     role: 'Service planning, data design',
     venue: 'Kensington College of Business Global AI & SW Hackathon',
     award: 'Service Track Award',
@@ -410,7 +442,7 @@ export const WORKS_EN: Work[] = [
         'User feedback in reviews had not been analyzed systematically, so priorities were unclear.',
       ],
       approach: [
-        { title: 'Data collection', body: 'Crawled and cleaned app store reviews.' },
+        { title: 'Data collection', body: 'Crawled and cleaned about 10,000 app store reviews.' },
         { title: 'Sentiment classification', body: 'Labeled reviews as positive, negative, or neutral and extracted keywords.' },
         { title: 'Topic modeling', body: 'Grouped satisfaction and pain points by theme.' },
         { title: 'Strategy', body: 'Turned findings into an action plan using STP and the 4Ps.' },
