@@ -1,10 +1,11 @@
+import { Trophy } from '@phosphor-icons/react'
 import type { CoverTone, Work } from '../types'
 
-// 커버 색은 테마와 무관하게 고정 (포인트 컬러 4종)
+// 커버 면 색 (블루 계열 토큰)
 const TONE_CLASS: Record<CoverTone, string> = {
-  navy: 'bg-[#464B71] text-[#F2F2ED]',
-  accent: 'bg-[#118AB2] text-[#F2F2ED]',
-  mint: 'bg-[#7CD5C7] text-[#262A40]',
+  navy: 'bg-deep text-white',
+  accent: 'bg-accent text-white',
+  mint: 'bg-tint text-tint-ink',
   paper: 'bg-surface text-ink ring-1 ring-inset ring-line/10',
 }
 
@@ -35,9 +36,18 @@ export default function WorkCover({ work, className = '', size = 'md' }: WorkCov
 
   return (
     <div
-      className={`flex items-end overflow-hidden rounded-card p-6 md:p-8 ${TONE_CLASS[cover.tone]} ${className}`}
+      className={`flex flex-col justify-between overflow-hidden rounded-card p-6 md:p-8 ${TONE_CLASS[cover.tone]} ${className}`}
       aria-hidden="true"
     >
+      {/* 수상·성과가 있으면 커버 위쪽에 크게 표시 */}
+      {work.award ? (
+        <p className="inline-flex items-center gap-2 font-display text-2xl font-semibold tracking-tight md:text-3xl">
+          <Trophy size={30} weight="duotone" />
+          {work.award}
+        </p>
+      ) : (
+        <span />
+      )}
       <ul
         className={`space-y-1 font-bold leading-[1.15] tracking-tight transition-transform duration-700 group-hover:-translate-y-1 ${
           size === 'lg' ? 'text-3xl lg:text-4xl' : 'text-2xl md:text-3xl'

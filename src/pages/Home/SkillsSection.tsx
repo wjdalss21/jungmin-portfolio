@@ -10,16 +10,16 @@ const GROUP_ICONS = [Sparkle, Robot, ChartBar]
 const TILE_STYLES = [
   {
     layout: 'lg:col-span-7 lg:row-span-2',
-    surface: 'bg-[#464B71] text-[#F2F2ED]',
-    icon: 'bg-[#F2F2ED]/10 text-[#7CD5C7]',
-    name: 'text-[#7CD5C7]',
-    body: 'text-[#F2F2ED]/85',
-    muted: 'text-[#F2F2ED]/60',
-    title: 'text-[#F2F2ED]',
+    surface: 'bg-deep text-white',
+    icon: 'bg-white/15 text-white',
+    name: 'text-[#CFE3FF]',
+    body: 'text-white/85',
+    muted: 'text-white/65',
+    title: 'text-white',
   },
   {
     layout: 'lg:col-span-5',
-    surface: 'bg-mint/20 ring-1 ring-inset ring-line/10',
+    surface: 'bg-tint ring-1 ring-inset ring-line/10',
     icon: 'bg-bg text-accent-ink',
     name: 'text-accent-ink',
     body: '',
@@ -29,7 +29,7 @@ const TILE_STYLES = [
   {
     layout: 'lg:col-span-5',
     surface: 'bg-surface ring-1 ring-inset ring-line/10',
-    icon: 'bg-mint/25 text-accent-ink',
+    icon: 'bg-tint text-accent-ink',
     name: 'text-accent-ink',
     body: '',
     muted: 'text-muted',

@@ -304,6 +304,7 @@ export const WORKS_EN: Work[] = [
     award: 'Excellence Award',
     tags: ['AI agent', 'Recommendation', 'Social impact'],
     cover: { tone: 'accent' },
+    featured: true,
     contribution: null,
     detail: {
       overview: [

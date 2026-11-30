@@ -26,6 +26,8 @@ const FEATURED_LAYOUT = [
   'lg:col-span-7',
   'lg:col-span-7',
   'lg:col-span-5',
+  // 일곱 번째(공모전 우수상 프로젝트)는 전체 폭으로 강조
+  'lg:col-span-12',
 ]
 
 const FILTERS: { key: 'all' | WorkCategory; icon: Icon }[] = [

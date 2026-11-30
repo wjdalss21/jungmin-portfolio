@@ -5,13 +5,16 @@ import { ArrowRight } from '@phosphor-icons/react'
 import { useLang } from '../../i18n/useLang'
 import WhyFace from './WhyFace'
 import WhyRotator from './WhyRotator'
+import HeroCards from './HeroCards'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
+// 첫 화면: 블루 무대 위에 프로젝트 카드들이 떠 있고, 앞쪽 흰 카드에 "Why?"와 소개를 담음
 export default function HeroSection() {
   const { t, profile, lang } = useLang()
   const reduce = useReducedMotion()
   const sectionRef = useRef<HTMLElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
   const [questionIndex, setQuestionIndex] = useState(0)
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
 
@@ -19,58 +22,76 @@ export default function HeroSection() {
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 24 },
+          initial: { opacity: 0, y: 20 },
           animate: { opacity: 1, y: 0 },
           transition: { duration: 0.8, delay, ease: EASE },
         }
 
   return (
-    <section
-      ref={sectionRef}
-      className="container-page grid min-h-[calc(100dvh-10rem)] content-center gap-7 py-8 sm:gap-12 sm:py-16 md:py-20 lg:grid-cols-12 lg:items-end lg:gap-8"
-    >
-      <div className="lg:col-span-7">
-        <WhyFace reactKey={questionIndex} scrollProgress={scrollYProgress} />
-        <motion.div {...enter(0.6)} className="mt-5 max-w-xl sm:mt-8 print:hidden">
-          <WhyRotator index={questionIndex} onIndexChange={setQuestionIndex} />
-        </motion.div>
-        {/* 인쇄본에는 순환 대신 질문 3개를 모두 나열 */}
-        <ul className="mt-8 hidden space-y-3 print:block">
-          {profile.whyQuestions.map((q) => (
-            <li key={q.href} className="text-xl font-semibold leading-snug text-ink">
-              {q.question}
-              <span className="ml-2 text-sm font-semibold text-accent-ink">{t.hero.answer(q.project)}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <section ref={sectionRef} className="px-2 pt-2 sm:px-3 sm:pt-3 md:px-4 md:pt-4">
+      <div
+        ref={stageRef}
+        className="relative isolate flex min-h-[calc(100dvh-5rem)] items-center overflow-hidden rounded-[28px] bg-accent md:rounded-[36px] print:min-h-[1300px]"
+      >
+        <HeroCards stageRef={stageRef} />
 
-      {/* 언어 전환 시 헤드라인 블록이 다시 들어오도록 key 지정 */}
-      <div key={lang} className="lg:col-span-5 lg:pb-3">
-        <motion.h1
-          {...enter(0.7)}
-          className="text-[1.75rem] font-bold leading-[1.3] tracking-tight text-ink sm:text-3xl md:text-4xl"
-        >
-          {profile.headline.map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
-          ))}
-        </motion.h1>
-        <motion.p {...enter(0.8)} className="mt-3 max-w-[36ch] text-base leading-relaxed sm:mt-5 sm:text-lg">
-          {profile.intro}
-        </motion.p>
-        <motion.div {...enter(0.9)} className="mt-6 flex flex-wrap gap-3 sm:mt-8">
-          <Link to="/#projects" className="btn-primary group !py-2 !pr-2">
-            {t.hero.cta}
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-on-navy/15 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-0.5 group-hover:scale-105">
-              <ArrowRight size={14} weight="bold" aria-hidden="true" />
-            </span>
-          </Link>
-          <Link to="/#contact" className="btn-ghost">
-            {t.contact}
-          </Link>
-        </motion.div>
+        <div className="container-page relative z-10 py-10 sm:py-14">
+          {/* 데스크톱에서만 살짝 기울인 카드 (기울기는 바깥, 등장 모션은 안쪽 레이어) */}
+          <div className="max-w-2xl lg:-rotate-2 print:rotate-0">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 40, rotate: -6, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 110, damping: 18, delay: 0.05 }}
+            className="rounded-[24px] bg-bg p-6 text-ink shadow-[0_50px_100px_-40px_rgb(0_25_80/0.65)] sm:p-10"
+          >
+            <WhyFace
+              reactKey={questionIndex}
+              scrollProgress={scrollYProgress}
+              sizeClass="text-[4.75rem] sm:text-[7rem] lg:text-[8rem]"
+            />
+            <motion.div {...enter(0.6)} className="mt-5 print:hidden">
+              <WhyRotator index={questionIndex} onIndexChange={setQuestionIndex} />
+            </motion.div>
+            {/* 인쇄본에는 순환 대신 질문 3개를 모두 나열 */}
+            <ul className="mt-6 hidden space-y-2 print:block">
+              {profile.whyQuestions.map((q) => (
+                <li key={q.href} className="text-lg font-semibold leading-snug text-ink">
+                  {q.question}
+                  <span className="ml-2 text-sm font-semibold text-accent-ink">{t.hero.answer(q.project)}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* 언어 전환 시 헤드라인 블록이 다시 들어오도록 key 지정 */}
+            <div key={lang} className="mt-7 border-t border-line/10 pt-7">
+              <motion.h1
+                {...enter(0.7)}
+                className="text-[1.6rem] font-bold leading-[1.3] tracking-tight text-ink sm:text-3xl"
+              >
+                {profile.headline.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </motion.h1>
+              <motion.p {...enter(0.8)} className="mt-3 max-w-[42ch] text-base leading-relaxed sm:text-lg">
+                {profile.intro}
+              </motion.p>
+              <motion.div {...enter(0.9)} className="mt-6 flex flex-wrap gap-3">
+                <Link to="/#projects" className="btn-primary group !py-2 !pr-2">
+                  {t.hero.cta}
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-on-navy/15 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-0.5 group-hover:scale-105">
+                    <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                  </span>
+                </Link>
+                <Link to="/#contact" className="btn-ghost">
+                  {t.contact}
+                </Link>
+              </motion.div>
+            </div>
+          </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   )

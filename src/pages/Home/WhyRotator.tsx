@@ -86,7 +86,7 @@ export default function WhyRotator({ index, onIndexChange }: WhyRotatorProps) {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <span className="flex h-full w-full items-center justify-center bg-[#464B71] font-display text-xl font-semibold text-[#7CD5C7]">
+                    <span className="flex h-full w-full items-center justify-center bg-deep font-display text-xl font-semibold text-white">
                       {linked.title.charAt(0)}
                     </span>
                   )}
