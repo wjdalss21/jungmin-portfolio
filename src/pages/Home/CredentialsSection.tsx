@@ -11,7 +11,7 @@ function GroupTitle({ icon: IconCmp, children }: { icon: Icon; children: string 
   )
 }
 
-// 수상은 왼쪽에 크게, 자격증은 작은 타일, 경력과 활동은 압축 목록으로 위계를 나눔
+// 윗줄: 수상(넓게) + 자격증 타일 / 아랫줄: 경력과 활동을 전체 폭으로, 맡은 일을 세부 항목으로 풀어 씀
 export default function CredentialsSection() {
   const { profile, t } = useLang()
 
@@ -25,10 +25,11 @@ export default function CredentialsSection() {
         <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-7">
             <GroupTitle icon={Trophy}>{t.credentials.awards}</GroupTitle>
-            <ol className="mt-6 divide-y divide-line/10 border-y border-line/10">
+            {/* 날짜 칸은 가장 긴 날짜 폭에 맞춰 늘어나고(max-content), subgrid로 모든 줄의 제목 시작점을 맞춤 */}
+            <ol className="mt-6 grid grid-cols-[max-content_1fr] gap-x-5 divide-y divide-line/10 border-y border-line/10 md:gap-x-8">
               {profile.awards.map((award) => (
-                <li key={award.title} className="grid grid-cols-[5.5rem_1fr] items-baseline gap-4 py-6 md:grid-cols-[7rem_1fr]">
-                  <span className="font-display text-2xl font-semibold tabular-nums text-accent md:text-3xl">
+                <li key={award.title} className="col-span-2 grid grid-cols-subgrid items-baseline py-6">
+                  <span className="whitespace-nowrap font-display text-xl font-semibold tabular-nums text-accent sm:text-2xl md:text-3xl">
                     {award.date}
                   </span>
                   <div>
@@ -40,36 +41,46 @@ export default function CredentialsSection() {
             </ol>
           </Reveal>
 
-          <div className="space-y-12 lg:col-span-5">
-            <Reveal delay={0.06}>
-              <GroupTitle icon={Certificate}>{t.credentials.certificates}</GroupTitle>
-              <ul className="mt-6 grid grid-cols-3 gap-3">
-                {profile.certificates.map((cert) => (
-                  <li key={cert.title} className="rounded-xl bg-surface p-4 ring-1 ring-inset ring-line/10">
-                    <p className="font-display text-xl font-semibold leading-tight text-ink">{cert.title}</p>
-                    <p className="mt-2 text-xs tabular-nums text-muted">{cert.date}</p>
-                    {cert.note && <p className="mt-1 text-xs text-muted">{cert.note}</p>}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
-            <Reveal delay={0.12}>
-              <GroupTitle icon={Briefcase}>{t.credentials.activities}</GroupTitle>
-              <ul className="mt-6 space-y-4">
-                {profile.activities.map((act) => (
-                  <li key={act.title} className="flex items-baseline justify-between gap-4">
-                    <div className="min-w-0">
-                      <p className="font-semibold leading-snug text-ink">{act.title}</p>
-                      <p className="text-sm text-muted">{act.issuer}</p>
-                    </div>
-                    <span className="shrink-0 text-sm tabular-nums text-muted">{act.date}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
+          <Reveal delay={0.06} className="lg:col-span-5">
+            <GroupTitle icon={Certificate}>{t.credentials.certificates}</GroupTitle>
+            <ul className="mt-6 grid grid-cols-3 gap-3">
+              {profile.certificates.map((cert) => (
+                <li key={cert.title} className="rounded-xl bg-surface p-4 ring-1 ring-inset ring-line/10">
+                  <p className="font-display text-xl font-semibold leading-tight text-ink">{cert.title}</p>
+                  <p className="mt-2 text-xs tabular-nums text-muted">{cert.date}</p>
+                  {cert.note && <p className="mt-1 text-xs text-muted">{cert.note}</p>}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
+
+        <Reveal className="mt-16">
+          <GroupTitle icon={Briefcase}>{t.credentials.activities}</GroupTitle>
+          <ul className="mt-6 divide-y divide-line/10 border-y border-line/10">
+            {profile.activities.map((act) => (
+              <li key={act.title} className="grid gap-3 py-7 md:grid-cols-12 md:gap-8">
+                <div className="md:col-span-4">
+                  <p className="text-lg font-semibold leading-snug text-ink">{act.title}</p>
+                  <p className="mt-1 text-sm tabular-nums text-muted">{act.date}</p>
+                </div>
+                <div className="md:col-span-8">
+                  <p className="max-w-[65ch] leading-relaxed">{act.issuer}</p>
+                  {act.details && (
+                    <ul className="mt-5 grid gap-x-8 gap-y-5 md:grid-cols-2">
+                      {act.details.map((d) => (
+                        <li key={d.label} className="border-l-2 border-mint pl-4">
+                          <p className="font-semibold text-ink">{d.label}</p>
+                          <p className="mt-1.5 text-sm leading-relaxed">{d.body}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   )
