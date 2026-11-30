@@ -29,6 +29,36 @@ export const PROFILE_EN: ProfileContent = {
     { value: '1', label: 'Conference grand prize' },
     { value: '2', label: 'Journal papers' },
   ],
+  competencies: {
+    title: 'Core strengths',
+    intro: 'I understand the problem, then make the solution concrete with data and AI.',
+    items: [
+      {
+        title: 'Finding user needs and improvements through data',
+        body: 'I analyze user reviews and business data to learn what people value and where they struggle. In a collaboration with Stellar&, I analyzed reader reactions to web novel adaptations, and in the docent UX study I used BERTopic to derive key attributes from user reviews. I have turned these findings into directions for improving services and content.',
+        links: [
+          { label: 'OSMU insights', href: '/projects/osmu' },
+          { label: 'Docent UX study', href: '/projects/docent' },
+        ],
+      },
+      {
+        title: 'Planning AI services from the user’s side',
+        body: 'I understand a service’s purpose and flow, then turn user needs into features and evaluation criteria. For IN-Fit, I planned the evaluation framework for brand and influencer fit and the AI agent flow. As an intern at Stellar&, I looked at the complex choices and explanations in the adaptation and video process from the user’s side and worked on conveying them through more intuitive UX/UI.',
+        links: [
+          { label: 'IN-Fit', href: '/projects/infit' },
+          { label: 'MITHRIL', href: '/projects/mithril' },
+        ],
+      },
+      {
+        title: 'Turning plans into working products',
+        body: 'I move ideas into real screens and features while weighing implementation constraints. In my personal project MUSE, I handled planning, design, and development, and designed a cache to cut the cost of regenerating AI explanations. In Talky Owl, I built the home, case record, and AI verdict screens and improved how data is fetched and state is handled.',
+        links: [
+          { label: 'MUSE', href: '/projects/muse' },
+          { label: 'Talky Owl', href: '/projects/talky-owl' },
+        ],
+      },
+    ],
+  },
   publications: [
     {
       year: '2026',

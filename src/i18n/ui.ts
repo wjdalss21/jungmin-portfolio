@@ -5,7 +5,7 @@ export const UI = {
   ko: {
     siteTitle: '박정민 | AX & AI 기획 포트폴리오',
     skip: '본문으로 건너뛰기',
-    nav: { about: '소개', projects: '프로젝트', research: '연구', skills: '역량', aria: '주요 메뉴' },
+    nav: { about: '소개', competencies: '핵심역량', projects: '프로젝트', research: '연구', skills: '역량', aria: '주요 메뉴' },
     contact: '연락하기',
     menuOpen: '메뉴 열기',
     menuClose: '메뉴 닫기',
@@ -68,7 +68,7 @@ export const UI = {
   en: {
     siteTitle: 'Jungmin Park | AX & AI Planning Portfolio',
     skip: 'Skip to content',
-    nav: { about: 'About', projects: 'Projects', research: 'Research', skills: 'Skills', aria: 'Main menu' },
+    nav: { about: 'About', competencies: 'Strengths', projects: 'Projects', research: 'Research', skills: 'Skills', aria: 'Main menu' },
     contact: 'Get in touch',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',

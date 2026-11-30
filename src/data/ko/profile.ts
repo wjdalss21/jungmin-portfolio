@@ -29,6 +29,36 @@ export const PROFILE_KO: ProfileContent = {
     { value: '1', label: '학회 대상 수상' },
     { value: '2', label: '학술지 논문' },
   ],
+  competencies: {
+    title: '핵심 역량',
+    intro: '문제를 이해하고, 데이터와 AI로 해결 방법을 구체화합니다.',
+    items: [
+      {
+        title: '데이터 분석으로 사용자 요구와 개선 방향 도출',
+        body: '사용자 리뷰와 비즈니스 데이터를 분석해 사람들이 무엇을 중요하게 여기고, 어디에서 어려움을 느끼는지 파악합니다. 스텔라앤 협업에서는 웹소설 영상화에 대한 독자 반응을 분석했고, 도슨트 UX 연구에서는 BERTopic으로 사용자 후기의 주요 속성을 도출했습니다. 분석 결과를 서비스와 콘텐츠의 개선 방향으로 연결해 왔습니다.',
+        links: [
+          { label: 'OSMU 인사이트', href: '/projects/osmu' },
+          { label: '도슨트 UX 연구', href: '/projects/docent' },
+        ],
+      },
+      {
+        title: '사용자 관점의 AI 서비스 기획',
+        body: '서비스의 목적과 이용 흐름을 이해하고, 사용자 요구를 기능과 평가 기준으로 구체화합니다. IN-Fit에서는 브랜드와 인플루언서의 적합도를 판단하는 평가 체계와 AI 에이전트 흐름을 기획했습니다. 스텔라앤 인턴에서는 각색·영상 제작 과정의 복잡한 선택과 설명을 사용자 입장에서 살피며, 더 직관적인 UX/UI로 전달할 방법을 고민했습니다.',
+        links: [
+          { label: 'IN-Fit', href: '/projects/infit' },
+          { label: 'MITHRIL', href: '/projects/mithril' },
+        ],
+      },
+      {
+        title: '기획을 구현으로 연결하는 개발 역량',
+        body: '기획한 아이디어를 실제 화면과 기능으로 옮기며 구현 과정의 제약을 함께 고려합니다. 개인 프로젝트 MUSE에서는 기획·디자인·개발을 수행하고, AI 해설의 반복 생성 비용을 줄이기 위한 캐시를 설계했습니다. 말해부엉에서는 홈·사건 기록·AI 판결 결과 화면을 구현하며 데이터 조회와 상태 처리 구조를 개선했습니다.',
+        links: [
+          { label: 'MUSE', href: '/projects/muse' },
+          { label: '말해부엉', href: '/projects/talky-owl' },
+        ],
+      },
+    ],
+  },
   contactTitle: '만드는 사람과 보는 사람 사이의 간극을 직접 확인하며 기획합니다.',
   contactBody: '웹소설이든 숏폼이든, 함께 이야기 나눌 기회를 기다리고 있습니다.',
   publications: [

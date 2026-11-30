@@ -3,6 +3,7 @@ import WorkDetailBody from '@/components/WorkDetailBody'
 import { useLang } from '@/i18n/useLang'
 import HeroSection from './Home/HeroSection'
 import AboutSection from './Home/AboutSection'
+import CompetenciesSection from './Home/CompetenciesSection'
 import ProjectsSection from './Home/ProjectsSection'
 import ResearchSection from './Home/ResearchSection'
 import SkillsSection from './Home/SkillsSection'
@@ -26,6 +27,7 @@ export default function PrintPage() {
     <div className="print-doc">
       <HeroSection />
       <AboutSection />
+      <CompetenciesSection />
       <ProjectsSection />
       <ResearchSection />
       <SkillsSection />

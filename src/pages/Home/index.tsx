@@ -1,5 +1,6 @@
 import HeroSection from './HeroSection'
 import AboutSection from './AboutSection'
+import CompetenciesSection from './CompetenciesSection'
 import ProjectsSection from './ProjectsSection'
 import ResearchSection from './ResearchSection'
 import SkillsSection from './SkillsSection'
@@ -11,6 +12,7 @@ export default function Home() {
     <>
       <HeroSection />
       <AboutSection />
+      <CompetenciesSection />
       <ProjectsSection />
       <ResearchSection />
       <SkillsSection />

@@ -130,6 +130,19 @@ export interface LabeledValue {
   value: string
 }
 
+export interface Competency {
+  title: string
+  body: string
+  // 근거 프로젝트 링크
+  links: { label: string; href: string }[]
+}
+
+export interface Competencies {
+  title: string
+  intro: string
+  items: Competency[]
+}
+
 export interface ProfileContent {
   name: string
   role: string
@@ -144,6 +157,7 @@ export interface ProfileContent {
   aboutTitle: string[]
   aboutParagraphs: string[]
   metrics: LabeledValue[]
+  competencies: Competencies
   publications: PublicationEntry[]
   skillGroups: SkillGroup[]
   awards: Credential[]
