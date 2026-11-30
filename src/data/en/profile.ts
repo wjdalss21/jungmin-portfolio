@@ -134,7 +134,30 @@ export const PROFILE_EN: ProfileContent = {
     { title: 'ADsP', issuer: 'Korea Data Agency', date: '2025.09' },
   ],
   activities: [
-    { title: 'AI Content Planning Intern', issuer: 'Stellar&', date: '2026.07 - 2026.10' },
+    {
+      title: 'AI Content Planning Intern',
+      issuer:
+        'At Stellar&, I took part in feature planning for MITHRIL, an AI platform that adapts web novels into video, and handled generative video model experiments and original IP channels.',
+      date: '2026.07 - 2026.10',
+      details: [
+        {
+          label: 'Proposed IP character video',
+          body: 'Video could only be made from a web novel source. I proposed a path from setting up an IP character to generating video with no source needed. It was added to the product, expanding the ways to start from one to two.',
+        },
+        {
+          label: 'Production pipeline planning',
+          body: 'Refined the four-step pipeline (story adaptation, characters and items, image generation, video generation) so people without video skills could use it. Also took part in redesigning the trailer adaptation pipeline to a top-down structure.',
+        },
+        {
+          label: 'Prompt and video model experiments',
+          body: 'Tested trailer conversion quality with Gemini and ran prompt-level experiments with video models such as Higgsfield and Seedance 2.5. Compared five competing tools to set situational criteria with the team.',
+        },
+        {
+          label: 'Original IP channels',
+          body: 'Uploaded three formats (Byeolsu, Arin, and AI live-action drama) and analyzed views and follower conversion separately. Byeolsu reached 160K total views with no paid ads.',
+        },
+      ],
+    },
     {
       title: 'Undergraduate Researcher, SoDAlab',
       issuer:
