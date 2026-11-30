@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react'
 import WorkDetailBody from '@/components/WorkDetailBody'
+import ReadingProgress from '@/components/ReadingProgress'
 import { workPath } from '@/data/content'
 import { useLang } from '@/i18n/useLang'
 import NotFound from './NotFound'
@@ -19,6 +20,7 @@ export default function WorkDetail() {
 
   return (
     <article className="container-page pb-24 pt-10 md:pt-16">
+      <ReadingProgress />
       <Link to={backHash} className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
         <ArrowLeft size={16} aria-hidden="true" />
         {t.detail.back}

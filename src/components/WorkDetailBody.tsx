@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import {
   ArrowSquareOut,
   Article,
   CalendarBlank,
-  CaretRight,
   ChartLineUp,
   ChartPieSlice,
   ChatCircleText,
@@ -27,6 +27,8 @@ import {
 } from '@phosphor-icons/react'
 import Reveal from '@/components/Reveal'
 import WorkCover from '@/components/WorkCover'
+import DetailToc from '@/components/DetailToc'
+import FlowSteps from '@/components/FlowSteps'
 import TermText from '@/components/TermText'
 import { Badge } from '@/components/ui/badge'
 import { useLang } from '@/i18n/useLang'
@@ -45,7 +47,7 @@ function Block({
 }) {
   return (
     <Reveal className={`grid gap-4 border-t border-line/10 py-10 md:grid-cols-12 md:gap-8 md:py-12 ${className}`}>
-      <h2 className="flex items-center gap-3 self-start text-lg font-bold tracking-tight text-ink md:col-span-3">
+      <h2 data-toc className="flex scroll-mt-24 items-center gap-3 self-start text-lg font-bold tracking-tight text-ink md:col-span-3">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mint/25 text-accent-ink">
           <IconCmp size={20} weight="duotone" aria-hidden="true" />
         </span>
@@ -76,6 +78,7 @@ function ContributionChart({ items, emptyText }: { items: Contribution[] | null;
 // 상세 페이지 본문 (헤더, 커버, 섹션 블록). 상세 페이지와 인쇄용 페이지가 함께 사용
 export default function WorkDetailBody({ work }: { work: Work }) {
   const { t } = useLang()
+  const reduce = useReducedMotion()
   const d = work.detail
   if (!d) return null
 
@@ -152,7 +155,12 @@ export default function WorkDetailBody({ work }: { work: Work }) {
         className={`mt-12 aspect-[16/9] w-full ${work.cover.image ? '' : 'print:hidden'}`}
       />
 
-      <div className="mt-8">
+      {/* 데스크톱: 왼쪽 따라다니는 목차 + 오른쪽 본문. 인쇄본은 본문만 */}
+      <div data-toc-root className="mt-8 lg:grid lg:grid-cols-[9.5rem_minmax(0,1fr)] lg:gap-10 print:block">
+        <aside className="hidden lg:block print:hidden">
+          <DetailToc label={t.detail.toc} slug={work.slug} />
+        </aside>
+        <div>
         <Block title={t.detail.overview} icon={Info}>
           <div className="space-y-4 text-base leading-relaxed md:text-lg">
             {d.overview.map((p) => (
@@ -188,30 +196,7 @@ export default function WorkDetailBody({ work }: { work: Work }) {
 
         {d.flow && (
           <Block title={t.detail.flow} icon={FlowArrow}>
-            <ol className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
-              {d.flow.map((f, i) => {
-                const last = i === d.flow!.length - 1
-                return (
-                  <li key={f} className="flex items-center gap-2">
-                    <span
-                      className={`inline-flex items-center gap-2 rounded-full py-2 pl-2 pr-4 text-sm font-semibold ${
-                        last ? 'bg-[#118AB2] text-[#F2F2ED]' : 'bg-mint/25 text-ink'
-                      }`}
-                    >
-                      <span
-                        className={`flex h-6 w-6 items-center justify-center rounded-full font-display text-xs ${
-                          last ? 'bg-[#F2F2ED]/20' : 'bg-bg text-accent-ink'
-                        }`}
-                      >
-                        {i + 1}
-                      </span>
-                      {f}
-                    </span>
-                    {!last && <CaretRight size={14} className="rotate-90 text-muted md:rotate-0" aria-hidden="true" />}
-                  </li>
-                )
-              })}
-            </ol>
+            <FlowSteps steps={d.flow} />
           </Block>
         )}
 
@@ -248,7 +233,14 @@ export default function WorkDetailBody({ work }: { work: Work }) {
           <Block title={t.detail.gallery} icon={Monitor}>
             <div className={stacked ? 'grid gap-10' : 'grid gap-6 sm:grid-cols-2'}>
               {d.gallery.map((g) => (
-                <figure key={g.src}>
+                <motion.figure
+                  key={g.src}
+                  initial={reduce ? false : { opacity: 0, y: 48, rotateX: 12 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 22 }}
+                  style={{ transformPerspective: 1200 }}
+                >
                   <img
                     src={g.src}
                     alt={g.caption}
@@ -262,7 +254,7 @@ export default function WorkDetailBody({ work }: { work: Work }) {
                     }
                   />
                   <figcaption className="mt-3 text-sm text-muted">{g.caption}</figcaption>
-                </figure>
+                </motion.figure>
               ))}
             </div>
           </Block>
@@ -363,6 +355,7 @@ export default function WorkDetailBody({ work }: { work: Work }) {
             ))}
           </div>
         </Block>
+        </div>
       </div>
     </>
   )

@@ -56,7 +56,10 @@ function FeaturedCard({ work }: { work: Work }) {
   const { t } = useLang()
   const body = (
     <>
-      <WorkCover work={work} size="lg" className="h-52 w-full sm:h-64 md:h-80 lg:h-[22rem]" />
+      {/* 이중 테두리: 바깥 껍데기(22px) 안에 커버(16px), 간격 6px로 모서리를 동심원으로 맞춤 */}
+      <div className="rounded-[22px] bg-line/[0.04] p-1.5 ring-1 ring-inset ring-line/10 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-1 group-hover:shadow-[0_28px_60px_-30px_rgb(70_75_113/0.5)]">
+        <WorkCover work={work} size="lg" className="h-52 w-full sm:h-64 md:h-80 lg:h-[22rem]" />
+      </div>
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
           <WorkMeta work={work} />

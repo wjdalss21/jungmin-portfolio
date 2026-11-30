@@ -22,7 +22,7 @@ export const PROFILE_EN: ProfileContent = {
   aboutTitle: ['I start by understanding', '“why build this?”'],
   aboutParagraphs: [
     'Whatever project or task I take on, I first try to understand why it needs to be done and how the whole flow fits together. Then I ask where I can contribute within that flow before I start moving.',
-    'The moment I made my first video with HeyGen on an AI human project, I became convinced that generative AI could change how content is made. At Stellar&, I joined feature development for a platform that adapts web novels into AI video, moving between service planning, data analysis, and content experiments.',
+    'My conviction that generative AI can change how content is made began when I made my first video with HeyGen on an AI human project. At Stellar&, working on a platform that adapts web novels into AI video, I started by understanding why the service was needed, then found my part in analyzing reader reactions and running content experiments.',
   ],
   metrics: [
     { value: '4', label: 'Projects planned' },

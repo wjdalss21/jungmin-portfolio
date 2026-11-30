@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { List, X } from '@phosphor-icons/react'
 import { useLang } from '../i18n/useLang'
 import LanguageToggle from './LanguageToggle'
+import { useActiveSection } from '../hooks/useActiveSection'
 
 export default function Navbar() {
   const { t, profile } = useLang()
@@ -15,6 +16,11 @@ export default function Navbar() {
     { label: t.nav.research, href: '/#research' },
     { label: t.nav.skills, href: '/#skills' },
   ]
+  const { pathname } = useLocation()
+  const active = useActiveSection(
+    navItems.map((item) => item.href.slice(2)),
+    pathname === '/',
+  )
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/10 bg-bg/85 backdrop-blur-md print:hidden">
@@ -27,8 +33,22 @@ export default function Navbar() {
         <ul className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => (
             <li key={item.href}>
-              <Link to={item.href} className="text-sm font-medium text-ink-soft transition-colors hover:text-ink">
-                {item.label}
+              <Link
+                to={item.href}
+                aria-current={active === item.href.slice(2) ? 'location' : undefined}
+                className={`relative py-1 text-sm transition-colors hover:text-ink after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 ${
+                  active === item.href.slice(2)
+                    ? 'font-semibold text-ink after:scale-x-100'
+                    : 'font-medium text-ink-soft after:scale-x-0'
+                }`}
+              >
+                {/* 굵은 글자 폭을 투명하게 미리 확보해 굵기가 바뀌어도 옆 메뉴가 밀리지 않게 함 */}
+                <span className="grid">
+                  <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-semibold">
+                    {item.label}
+                  </span>
+                  <span className="col-start-1 row-start-1 text-center">{item.label}</span>
+                </span>
               </Link>
             </li>
           ))}

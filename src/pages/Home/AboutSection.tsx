@@ -1,5 +1,6 @@
 import Reveal from '../../components/Reveal'
 import RollingNumber from '../../components/RollingNumber'
+import ScrollHighlightText from '../../components/ScrollHighlightText'
 import { useLang } from '../../i18n/useLang'
 
 export default function AboutSection() {
@@ -12,13 +13,7 @@ export default function AboutSection() {
           <p className="mb-4 text-sm font-medium text-accent-ink">
             {profile.school}, {profile.role}
           </p>
-          <h2 className="section-title">
-            {profile.aboutTitle.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </h2>
+          <ScrollHighlightText lines={profile.aboutTitle} className="section-title" />
           <div className="mt-8 space-y-5 text-base leading-relaxed md:text-lg">
             {profile.aboutParagraphs.map((p) => (
               <p key={p}>{p}</p>
