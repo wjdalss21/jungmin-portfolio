@@ -113,7 +113,7 @@ export const MUSE_KO: Work = {
   team: '개인 프로젝트',
   role: '기획, 디자인, 개발',
   tags: ['Next.js', 'Claude API', 'Supabase'],
-  cover: { tone: 'mint', image: img('docent-hero.webp'), imageAlt: 'MUSE AI 도슨트 시작 화면', imagePosition: 'center 32%' },
+  cover: { tone: 'mint', image: img('muse-hero.webp'), imageAlt: 'MUSE AI 도슨트 시작 화면', imagePosition: 'center' },
   featured: true,
   liveUrl: 'https://muse-nu-lemon.vercel.app/',
   repoUrl: 'https://github.com/wjdalss21/Docent',
