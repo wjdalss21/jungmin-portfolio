@@ -299,7 +299,7 @@ export const WORKS_EN: Work[] = [
       'An agent that learns a middle-aged job seeker’s work history through step-by-step questions, then matches scattered public and private AI courses with a reason for each recommendation.',
     period: '2025.12',
     team: 'Jungmin Park, Seonghoe Jung, Jinseo Park, Chaeyeon Kang',
-    role: 'Service planning',
+    role: 'Data collection, idea planning, presentation deck',
     venue: 'Yonsei University Community Experiential Learning Contest',
     award: 'Excellence Award',
     tags: ['AI agent', 'RAG', 'Re-employment'],
@@ -308,7 +308,7 @@ export const WORKS_EN: Work[] = [
     detail: {
       overview: [
         'An AI course recommendation agent that narrows the gap between the AI skills employers want and middle-aged adults facing a digital divide. This summary is based on the contest proposal.',
-        'Considering low digital literacy and the burden of writing prompts, we designed and implemented a flow that collects information through step-by-step dialogue instead of free-form questions, ending in course recommendations.',
+        'Considering low digital literacy and the burden of writing prompts, our team designed a flow that collects information through step-by-step dialogue instead of free-form questions, ending in course recommendations. I handled course data collection, idea planning, and the presentation deck.',
       ],
       problem: [
         'Middle-aged adults who want to keep working number 11.42 million (69.4%), a core of the labor supply (Statistics Korea, 2025), while workplaces increasingly evaluate AI skills.',
@@ -349,7 +349,7 @@ export const WORKS_EN: Work[] = [
       ],
       results: [
         'Excellence Award, Yonsei University Community Experiential Learning Contest (2025.12)',
-        'Designed and implemented an agent flow from guided dialogue to evidence-based course recommendation',
+        'Designed an agent flow from guided dialogue to evidence-based course recommendation (team)',
       ],
       retrospective: [
         'Rather than asking users to write good questions, a dialogue structure that gathers the needed information for them fits middle-aged users better.',
