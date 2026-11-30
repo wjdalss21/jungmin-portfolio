@@ -9,7 +9,7 @@ export default function ContactSection() {
     <section id="contact" className="section">
       <div className="container-page">
         <Reveal className="rounded-card bg-deep px-6 py-16 text-white md:px-16 md:py-24">
-          <h2 className="max-w-[20ch] text-3xl font-bold leading-[1.25] tracking-tight md:text-5xl">
+          <h2 className="max-w-[24ch] text-2xl font-bold leading-[1.3] tracking-tight md:text-4xl">
             {profile.contactTitle}
           </h2>
           <p className="mt-6 max-w-[48ch] text-lg text-white/80">

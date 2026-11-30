@@ -25,6 +25,8 @@ export default function LanguageToggle() {
             {active && (
               <motion.span
                 layoutId="lang-pill"
+                // 메뉴가 다른 이유(현재 섹션 표시)로 다시 그려질 때는 위치 애니메이션을 다시 계산하지 않음
+                layoutDependency={lang}
                 className="absolute inset-0 rounded-full bg-navy"
                 transition={{ type: 'spring', stiffness: 400, damping: 32 }}
               />

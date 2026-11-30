@@ -14,7 +14,7 @@ interface WhyRotatorProps {
 
 // 프로젝트의 출발 질문을 단어 단위로 순환 노출. 호버·포커스 중에는 멈춤
 export default function WhyRotator({ index, onIndexChange }: WhyRotatorProps) {
-  const { profile, works, t } = useLang()
+  const { profile, t } = useLang()
   const questions = profile.whyQuestions
   const reduce = useReducedMotion()
   const [paused, setPaused] = useState(false)
@@ -40,8 +40,6 @@ export default function WhyRotator({ index, onIndexChange }: WhyRotatorProps) {
   }
 
   const current = questions[index % questions.length]
-  // 질문과 연결된 프로젝트의 커버를 썸네일로 사용
-  const linked = works.find((w) => current.href.endsWith(`/${w.slug}`))
 
   return (
     <div
@@ -54,7 +52,6 @@ export default function WhyRotator({ index, onIndexChange }: WhyRotatorProps) {
       <div className="relative grid" aria-live="polite">
         {questions.map((q) => (
           <div key={q.href} aria-hidden="true" className="invisible col-start-1 row-start-1 flex items-start gap-4">
-            <span className="mt-1 hidden h-14 w-14 shrink-0 sm:block md:h-16 md:w-16" />
             <div className="min-w-0">
               <p className="text-lg font-semibold leading-snug sm:text-xl md:text-2xl">{q.question}</p>
               <p className="mt-2 text-sm font-semibold leading-5">{t.hero.answer(q.project)}</p>
@@ -68,30 +65,6 @@ export default function WhyRotator({ index, onIndexChange }: WhyRotatorProps) {
             exit={{ opacity: 0, y: -10, transition: { duration: 0.25 } }}
           >
             <Link to={current.href} className="group flex cursor-pointer items-start gap-4">
-              {linked && (
-                <motion.span
-                  aria-hidden="true"
-                  initial={{ opacity: 0, scale: 0.8, filter: 'blur(6px)' }}
-                  animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                  className="mt-1 hidden h-14 w-14 shrink-0 overflow-hidden rounded-xl ring-1 ring-line/10 transition-transform duration-300 group-hover:-rotate-3 sm:block md:h-16 md:w-16"
-                >
-                  {linked.cover.image ? (
-                    <img
-                      src={linked.cover.image}
-                      alt=""
-                      width={64}
-                      height={64}
-                      style={{ objectPosition: linked.cover.imagePosition ?? 'top' }}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <span className="flex h-full w-full items-center justify-center bg-deep font-display text-xl font-semibold text-white">
-                      {linked.title.charAt(0)}
-                    </span>
-                  )}
-                </motion.span>
-              )}
               <div className="min-w-0">
               <p className="text-lg font-semibold leading-snug text-ink sm:text-xl md:text-2xl">
                 {current.question.split(' ').map((word, i) => (

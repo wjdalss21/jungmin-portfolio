@@ -36,11 +36,10 @@ export default function HeroSection() {
         <HeroCards stageRef={stageRef} />
 
         <div className="container-page relative z-10 py-10 sm:py-14">
-          {/* 데스크톱에서만 살짝 기울인 카드 (기울기는 바깥, 등장 모션은 안쪽 레이어) */}
-          <div className="max-w-2xl lg:-rotate-2 print:rotate-0">
+          <div className="max-w-3xl">
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 40, rotate: -6, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+            initial={reduce ? false : { opacity: 0, y: 32, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: 'spring', stiffness: 110, damping: 18, delay: 0.05 }}
             className="rounded-[24px] bg-bg p-6 text-ink shadow-[0_50px_100px_-40px_rgb(0_25_80/0.65)] sm:p-10"
           >
