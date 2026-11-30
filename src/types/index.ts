@@ -79,6 +79,8 @@ export interface Work {
   // 외부에서 직접 써볼 수 있는 서비스 링크
   liveUrl?: string
   repoUrl?: string
+  // 확인 가능한 자료 (게시물, 계정, 논문 등 외부 링크)
+  links?: { label: string; url: string }[]
   detail?: WorkDetail
 }
 

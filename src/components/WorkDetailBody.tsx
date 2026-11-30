@@ -111,6 +111,28 @@ export default function WorkDetailBody({ work }: { work: Work }) {
           </div>
         )}
 
+        {work.links && work.links.length > 0 && (
+          <div className="mt-6">
+            <p className="text-sm font-semibold text-muted">{t.detail.evidence}</p>
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+              {work.links.map((link) => (
+                <li key={link.url}>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent-ink hover:underline md:min-h-0"
+                  >
+                    {link.label}
+                    <ArrowSquareOut size={14} aria-hidden="true" />
+                  </a>
+                  <span className="hidden text-xs text-muted print:block">{link.url}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {(work.liveUrl || work.repoUrl) && (
           <p className="mt-4 hidden text-sm text-accent-ink print:block">
             {[work.liveUrl, work.repoUrl].filter(Boolean).join('  |  ')}
