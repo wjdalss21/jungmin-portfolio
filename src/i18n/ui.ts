@@ -5,7 +5,7 @@ export const UI = {
   ko: {
     siteTitle: '박정민 | AX & AI 기획 포트폴리오',
     skip: '본문으로 건너뛰기',
-    nav: { about: '소개', competencies: '핵심역량', projects: '프로젝트', research: '연구', skills: '역량', aria: '주요 메뉴' },
+    nav: { about: '소개', competencies: '핵심역량', projects: '프로젝트', research: '연구', skills: '기술 스택', aria: '주요 메뉴' },
     contact: '연락하기',
     menuOpen: '메뉴 열기',
     menuClose: '메뉴 닫기',
@@ -30,7 +30,7 @@ export const UI = {
       intro: '만든 것이 실제로 어떤 경험을 주는지, 데이터로 확인한 기록입니다.',
       original: '원문',
     },
-    skills: { title: '역량과 도구', intro: '도구를 고른 이유와 실제로 쓴 곳을 함께 적었습니다.', applied: '적용' },
+    skills: { title: '기술 스택', intro: '도구를 고른 이유와 실제로 쓴 곳을 함께 적었습니다.', applied: '적용' },
     credentials: { title: '수상, 자격, 활동', awards: '수상', certificates: '자격증', activities: '경력과 활동' },
     detail: {
       back: '목록으로',
@@ -68,7 +68,7 @@ export const UI = {
   en: {
     siteTitle: 'Jungmin Park | AX & AI Planning Portfolio',
     skip: 'Skip to content',
-    nav: { about: 'About', competencies: 'Strengths', projects: 'Projects', research: 'Research', skills: 'Skills', aria: 'Main menu' },
+    nav: { about: 'About', competencies: 'Strengths', projects: 'Projects', research: 'Research', skills: 'Tech stack', aria: 'Main menu' },
     contact: 'Get in touch',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
@@ -93,7 +93,7 @@ export const UI = {
       intro: 'Records of checking, with data, what kind of experience my work actually creates.',
       original: 'Paper',
     },
-    skills: { title: 'Skills & Tools', intro: 'Why I chose each tool and where I used it.', applied: 'Used in' },
+    skills: { title: 'Tech stack', intro: 'Why I chose each tool and where I used it.', applied: 'Used in' },
     credentials: { title: 'Awards, Certificates & Experience', awards: 'Awards', certificates: 'Certificates', activities: 'Experience' },
     detail: {
       back: 'Back to List',
