@@ -242,6 +242,20 @@
     scroll-behavior: auto;
   }
 
+  /* 섹션 제목만 페이지 끝에 홀로 남지 않도록 각 섹션을 새 페이지에서 시작 */
+  #competencies,
+  #projects,
+  #research,
+  #skills,
+  #credentials {
+    break-before: page;
+  }
+
+  /* 회전 테두리는 인쇄에서 면 전체가 칠해지므로 숨김 */
+  .shine-border {
+    display: none;
+  }
+
   body {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
