@@ -301,3 +301,17 @@
     min-height: 1380px;
   }
 }
+
+/* ===== 가로 요약본 (/print-deck) ===== A4 가로 297x210mm = 1123x794px */
+.deck-page {
+  width: 1123px;
+  height: 794px;
+  margin: 0 auto;
+  break-after: page;
+}
+
+@media print {
+  .deck-page {
+    margin: 0;
+  }
+}

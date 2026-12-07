@@ -3,6 +3,7 @@ import Home from './pages/Home'
 import WorkDetail from './pages/WorkDetail'
 import NotFound from './pages/NotFound'
 import PrintPage from './pages/PrintPage'
+import PrintDeck from './pages/PrintDeck'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollManager from './components/ScrollManager'
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/projects/:slug" element={<WorkDetail />} />
           <Route path="/research/:slug" element={<WorkDetail />} />
           <Route path="/print" element={<PrintPage />} />
+          <Route path="/print-deck" element={<PrintDeck />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
