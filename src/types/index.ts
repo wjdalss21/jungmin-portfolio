@@ -45,6 +45,8 @@ export interface TroubleShooting {
   result: string
 }
 
+export type SlideSection = 'overview' | 'problem' | 'approach' | 'flow' | 'results'
+
 export interface WorkDetail {
   overview: string[]
   problem: string[]
@@ -56,6 +58,8 @@ export interface WorkDetail {
   tools?: string[]
   stack?: StackItem[]
   gallery?: GalleryImage[]
+  // 섹션별로 함께 보여줄 발표 자료 슬라이드
+  slides?: Partial<Record<SlideSection, GalleryImage[]>>
   troubleshooting?: TroubleShooting[]
   publications?: Publication[]
   results: string[]

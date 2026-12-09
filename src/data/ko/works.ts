@@ -122,6 +122,13 @@ export const WORKS_KO: Work[] = [
         { src: img('infit-result.png'), caption: '평가 기반 추천 채널' },
         { src: img('infit-reject.png'), caption: '비추천 채널과 판단 이유' },
       ],
+      slides: {
+        overview: [{ src: img('infit-slide-08.webp'), caption: '제안 배경: 기존 툴의 한계와 멀티 에이전트의 결합' }],
+        problem: [{ src: img('infit-slide-07.webp'), caption: '국내외 플랫폼 비교와 공통 한계점' }],
+        approach: [{ src: img('infit-slide-10.webp'), caption: '전문성·신뢰성·매력성 평가 체계' }, { src: img('infit-slide-12.webp'), caption: 'Agent 3 전문성 평가: 데이터별 가중치와 선행연구' }],
+        flow: [{ src: img('infit-slide-09.webp'), caption: 'IN-Fit 멀티 에이전트 전체 구조' }, { src: img('infit-slide-18.webp'), caption: 'Agent 6·7 리스크 스크리닝과 최종 점수 산출' }],
+        results: [{ src: img('infit-slide-23.webp'), caption: '기대효과' }, { src: img('infit-slide-24.webp'), caption: '활용 대상과 서비스 확장 로드맵' }],
+      },
       results: [
         '한국디지털산업학회 & 한국스마트미디어학회 공동 학술대회 대상 (2026.04)',
         '정량 지표 중심 선정에서 콘텐츠 품질 기반 선정으로 옮겨가는 평가 모델 제안 (추천 결과의 정확도 검증은 향후 과제)',

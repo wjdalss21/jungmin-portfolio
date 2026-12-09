@@ -31,7 +31,32 @@ import FlowSteps from '@/components/FlowSteps'
 import TermText from '@/components/TermText'
 import { Badge } from '@/components/ui/badge'
 import { useLang } from '@/i18n/useLang'
-import type { Work } from '@/types'
+import type { SlideSection, Work } from '@/types'
+
+// 발표 자료 슬라이드. 클릭하면 원본 크기로 새 탭에서 열림
+function Slides({ work, section }: { work: Work; section: SlideSection }) {
+  const items = work.detail?.slides?.[section]
+  if (!items?.length) return null
+  return (
+    <div className="mt-8 grid gap-8">
+      {items.map((s) => (
+        <figure key={s.src} className="break-inside-avoid">
+          <a href={s.src} target="_blank" rel="noreferrer" className="block">
+            <img
+              src={s.src}
+              alt={s.caption}
+              loading="lazy"
+              width={1600}
+              height={900}
+              className="aspect-video h-auto w-full rounded-card bg-surface object-contain ring-1 ring-line/10 transition-shadow hover:ring-accent/40"
+            />
+          </a>
+          <figcaption className="mt-2 text-sm text-muted">{s.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
 
 function Block({
   title,
@@ -171,6 +196,7 @@ export default function WorkDetailBody({ work }: { work: Work }) {
               <p key={p}>{p}</p>
             ))}
           </div>
+          <Slides work={work} section="overview" />
         </Block>
 
         <Block title={t.detail.problem} icon={Question}>
@@ -182,6 +208,7 @@ export default function WorkDetailBody({ work }: { work: Work }) {
               </li>
             ))}
           </ul>
+          <Slides work={work} section="problem" />
         </Block>
 
         <Block title={d.approachTitle ?? t.detail.approach} icon={Path}>
@@ -196,11 +223,13 @@ export default function WorkDetailBody({ work }: { work: Work }) {
               </li>
             ))}
           </ol>
+          <Slides work={work} section="approach" />
         </Block>
 
         {d.flow && (
           <Block title={t.detail.flow} icon={FlowArrow}>
             <FlowSteps steps={d.flow} />
+            <Slides work={work} section="flow" />
           </Block>
         )}
 
@@ -330,6 +359,7 @@ export default function WorkDetailBody({ work }: { work: Work }) {
               </li>
             ))}
           </ul>
+          <Slides work={work} section="results" />
         </Block>
 
         {d.nextSteps && (

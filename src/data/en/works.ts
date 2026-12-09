@@ -121,6 +121,13 @@ export const WORKS_EN: Work[] = [
         { src: img('infit-result.png'), caption: 'Recommended channels with scores' },
         { src: img('infit-reject.png'), caption: 'Rejected channels and reasons' },
       ],
+      slides: {
+        overview: [{ src: img('infit-slide-08.webp'), caption: 'Why IN-Fit: limits of existing tools + multi-agent AI' }],
+        problem: [{ src: img('infit-slide-07.webp'), caption: 'Platform comparison and shared limitations' }],
+        approach: [{ src: img('infit-slide-10.webp'), caption: 'Evaluation framework: expertise, trustworthiness, attractiveness' }, { src: img('infit-slide-12.webp'), caption: 'Agent 3 expertise scoring: weights by data type and prior research' }],
+        flow: [{ src: img('infit-slide-09.webp'), caption: 'Overall IN-Fit multi-agent architecture' }, { src: img('infit-slide-18.webp'), caption: 'Agents 6–7: risk screening and final scoring' }],
+        results: [{ src: img('infit-slide-23.webp'), caption: 'Expected impact' }, { src: img('infit-slide-24.webp'), caption: 'Target users and expansion roadmap' }],
+      },
       results: [
         'Grand Prize, Korea Digital Industry Society & Korea Smart Media Society joint conference (2026.04)',
         'Proposed an evaluation model that shifts influencer selection from raw metrics to content quality (validating recommendation accuracy is future work)',
