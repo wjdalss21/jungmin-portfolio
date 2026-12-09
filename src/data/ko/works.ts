@@ -62,6 +62,7 @@ export const WORKS_KO: Work[] = [
     cover: { tone: 'accent', image: img('infit-home.png'), imageAlt: 'IN-Fit 홈 화면' },
     featured: true,
     liveUrl: 'https://infit-ten.vercel.app/',
+    links: [{ label: '발표 자료 (PDF, 25쪽)', url: `${import.meta.env.BASE_URL}files/infit-presentation.pdf` }],
       detail: {
       overview: [
         '브랜드가 협업할 인플루언서를 고를 때 팔로워 수, 조회수 같은 단편 지표에만 의존한다는 한계에서 출발했습니다. 숫자만으로는 콘텐츠 톤이 브랜드와 실제로 맞는지 알 수 없다고 판단해, 텍스트뿐 아니라 이미지와 영상까지 함께 읽는 멀티모달 AI 에이전트를 기획했습니다.',

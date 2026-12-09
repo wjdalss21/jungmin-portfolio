@@ -61,6 +61,7 @@ export const WORKS_EN: Work[] = [
     cover: { tone: 'accent', image: img('infit-home.png'), imageAlt: 'IN-Fit home screen' },
     featured: true,
     liveUrl: 'https://infit-ten.vercel.app/',
+    links: [{ label: 'Presentation slides (PDF, 25 pages, Korean)', url: `${import.meta.env.BASE_URL}files/infit-presentation.pdf` }],
       detail: {
       overview: [
         'Brands choosing influencers tend to rely on narrow metrics like follower counts and views. Numbers alone cannot tell whether a creator’s tone actually fits the brand, so we planned a multimodal AI agent that reads images and video as well as text.',
