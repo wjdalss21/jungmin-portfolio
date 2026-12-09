@@ -108,17 +108,27 @@ export const PROFILE_EN: ProfileContent = {
   ],
   skillGroups: [
     {
-      name: 'Generative AI content',
+      name: 'Data analysis',
       items: [
         {
-          name: 'Seedance 2.5, Higgsfield',
-          reason: 'To test many video formats quickly with a small team',
-          usage: 'AI content SNS experiment, MITHRIL',
+          name: 'Review crawling, preprocessing',
+          reason: 'I set collection and cleaning rules first to turn scattered user reactions into analyzable data',
+          usage: '~10k Melon reviews, 7,658 docent reviews, OSMU reviews',
         },
         {
-          name: 'Gemini',
-          reason: 'To iterate fast on planning drafts and research summaries',
-          usage: 'Trend research, content planning',
+          name: 'BERTopic, topic modeling',
+          reason: 'To structure large volumes of written feedback with consistent criteria',
+          usage: 'Docent UX study, OSMU, Melon',
+        },
+        {
+          name: 'Sentiment analysis (BERT, KoELECTRA)',
+          reason: 'To measure where reactions turn positive or negative',
+          usage: 'OSMU episode-level sentiment, Melon',
+        },
+        {
+          name: 'CCA, network analysis',
+          reason: 'To see how factors and keywords connect as a structure',
+          usage: 'PM accident study, OSMU keyword network',
         },
       ],
     },
@@ -128,7 +138,7 @@ export const PROFILE_EN: ProfileContent = {
         {
           name: 'LangChain, RAG',
           reason: 'Accuracy-critical domains need generation grounded in retrieved sources',
-          usage: 'Personalized docent AI',
+          usage: 'Personalized docent AI, AI learning agent for middle-aged adults',
         },
         {
           name: 'LangGraph',
@@ -138,17 +148,12 @@ export const PROFILE_EN: ProfileContent = {
       ],
     },
     {
-      name: 'Data analysis',
+      name: 'AI content',
       items: [
         {
-          name: 'BERTopic, sentiment analysis',
-          reason: 'To structure large volumes of written feedback with consistent criteria',
-          usage: 'Docent UX study, Melon, OSMU',
-        },
-        {
-          name: 'CCA, network analysis',
-          reason: 'To see how categorical factors connect to each other',
-          usage: 'PM accident study',
+          name: 'Seedance 2.5, Higgsfield, Gemini',
+          reason: 'To test many video formats and planning drafts quickly with a small team',
+          usage: 'AI content SNS experiment, MITHRIL',
         },
       ],
     },
