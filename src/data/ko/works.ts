@@ -155,6 +155,8 @@ export const WORKS_KO: Work[] = [
     tags: ['LangChain', 'RAG', 'BERTopic'],
     cover: { tone: 'navy' },
     featured: true,
+    links: [{ label: '연구 발표 자료 (PDF, 24쪽)', url: `${import.meta.env.BASE_URL}files/docent-presentation.pdf` }],
+    related: [{ slug: 'muse', note: '이 연구에서 설계한 톤 선택·속성별 해설을 Next.js와 Claude 기반 웹서비스로 직접 구현하고 있는 개인 프로젝트' }],
       detail: {
       overview: [
         '전시물마다 고정된 설명을 읽어주는 기존 도슨트와 달리, 관람객의 관심사와 배경지식에 맞춰 설명을 다르게 구성해주는 LangChain, RAG 기반 도슨트 AI를 기획했습니다.',
@@ -209,6 +211,30 @@ export const WORKS_KO: Work[] = [
           date: '2026.08',
         },
       ],
+      slides: {
+        overview: [
+          { src: img('docent-slide-07.webp'), caption: '연구 목적과 연구 질문(RQ)' }
+        ],
+        problem: [
+          { src: img('docent-slide-05.webp'), caption: '현재 디지털 도슨트 서비스의 한계' },
+          { src: img('docent-slide-06.webp'), caption: '선행 연구와 연구 공백' }
+        ],
+        approach: [
+          { src: img('docent-slide-08.webp'), caption: '연구 방법: BERTopic, LLM 라벨링, Honeycomb 대응' },
+          { src: img('docent-slide-15.webp'), caption: '토픽 수 결정: NPMI·Topic Diversity와 정성 검토' },
+          { src: img('docent-slide-17.webp'), caption: 'LLM 토픽 라벨링 과정' }
+        ],
+        flow: [
+          { src: img('docent-slide-16.webp'), caption: '도출된 4가지 도슨트 경험 속성' },
+          { src: img('docent-slide-18.webp'), caption: '내용적 속성(What)과 방식적 속성(How)' },
+          { src: img('docent-slide-19.webp'), caption: '속성과 UX Honeycomb 요소의 대응' }
+        ],
+        results: [
+          { src: img('docent-slide-21.webp'), caption: '프로토타입: 4가지 해설 톤 선택' },
+          { src: img('docent-slide-22.webp'), caption: '프로토타입: 속성별 해설 화면' },
+          { src: img('docent-slide-23.webp'), caption: '학술적·실무적 시사점' }
+        ],
+      },
       results: [
         '한국IT서비스학회 추계학술대회 발표 (2025.11)',
         '한국IT서비스학회지 게재, 주저자 (2026.08)',

@@ -87,6 +87,8 @@ export interface Work {
   repoUrl?: string
   // 확인 가능한 자료 (게시물, 계정, 논문 등 외부 링크)
   links?: { label: string; url: string }[]
+  // 서로 이어지는 프로젝트 (상세 하단에 카드로 표시)
+  related?: { slug: string; note: string }[]
   detail?: WorkDetail
 }
 
