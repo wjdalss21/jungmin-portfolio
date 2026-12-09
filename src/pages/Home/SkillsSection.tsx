@@ -3,8 +3,8 @@ import Reveal from '@/components/Reveal'
 import TermText from '@/components/TermText'
 import { useLang } from '@/i18n/useLang'
 
-// 생성형 AI 콘텐츠, AI 서비스 설계, 데이터 분석 순서
-const GROUP_ICONS = [Sparkle, Robot, ChartBar]
+// 데이터 분석, AI 서비스 설계, AI 콘텐츠 순서 (비중 순)
+const GROUP_ICONS = [ChartBar, Robot, Sparkle]
 
 // bento 배치: 첫 그룹은 왼쪽 큰 네이비 타일, 나머지 둘은 오른쪽에 세로로 쌓임
 const TILE_STYLES = [

@@ -111,17 +111,27 @@ export const PROFILE_KO: ProfileContent = {
 
   skillGroups: [
     {
-      name: '생성형 AI 콘텐츠',
+      name: '데이터 분석',
       items: [
         {
-          name: 'Seedance 2.5, Higgsfield',
-          reason: '적은 인원으로 여러 영상 형식을 빠르게 실험하기 위해',
-          usage: 'AI 콘텐츠 SNS 실험, MITHRIL',
+          name: '리뷰 크롤링, 전처리',
+          reason: '흩어진 사용자 반응을 분석 가능한 데이터로 만들기 위해 수집·정제 기준부터 정했습니다',
+          usage: '멜론 리뷰 약 1만 건, 도슨트 리뷰 7,658건, OSMU 리뷰',
         },
         {
-          name: 'Gemini',
-          reason: '기획 초안과 리서치 정리를 빠르게 반복하기 위해',
-          usage: '트렌드 리서치, 콘텐츠 기획',
+          name: 'BERTopic, 토픽 모델링',
+          reason: '대량의 서술형 사용자 반응을 일관된 기준으로 구조화하기 위해',
+          usage: '도슨트 UX 연구, OSMU, 멜론',
+        },
+        {
+          name: '감성분석 (BERT, KoELECTRA)',
+          reason: '긍정·부정 반응이 어디서 갈리는지 수치로 확인하기 위해',
+          usage: 'OSMU 회차별 감성 추이, 멜론',
+        },
+        {
+          name: 'CCA, 네트워크 분석',
+          reason: '요인과 키워드가 서로 어떻게 연결되는지 구조로 보기 위해',
+          usage: 'PM 사고 요인 연구, OSMU 키워드 네트워크',
         },
       ],
     },
@@ -131,7 +141,7 @@ export const PROFILE_KO: ProfileContent = {
         {
           name: 'LangChain, RAG',
           reason: '정확성이 필요한 도메인에서 근거 기반 생성 구조가 필요해서',
-          usage: '맞춤형 도슨트 AI',
+          usage: '맞춤형 도슨트 AI, 중·장년 AI 교육 추천',
         },
         {
           name: 'LangGraph',
@@ -141,17 +151,12 @@ export const PROFILE_KO: ProfileContent = {
       ],
     },
     {
-      name: '데이터 분석',
+      name: 'AI 콘텐츠',
       items: [
         {
-          name: 'BERTopic, 감성분석',
-          reason: '대량의 서술형 사용자 반응을 일관된 기준으로 구조화하기 위해',
-          usage: '도슨트 UX 연구, 멜론, OSMU',
-        },
-        {
-          name: 'CCA, 네트워크 분석',
-          reason: '범주형 요인 간 연관 구조를 시각적으로 파악하기 위해',
-          usage: 'PM 사고 요인 연구',
+          name: 'Seedance 2.5, Higgsfield, Gemini',
+          reason: '적은 인원으로 여러 영상 형식과 기획 초안을 빠르게 실험하기 위해',
+          usage: 'AI 콘텐츠 SNS 실험, MITHRIL',
         },
       ],
     },
