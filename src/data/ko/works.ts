@@ -282,6 +282,7 @@ export const WORKS_KO: Work[] = [
     tags: ['UGC', '감성분석', 'OSMU'],
     cover: { tone: 'navy' },
       featured: true,
+    links: [{ label: '발표 자료 (PDF, 18쪽)', url: `${import.meta.env.BASE_URL}files/osmu-presentation.pdf` }],
     detail: {
       overview: [
         '웹소설, 웹툰이 애니메이션이나 드라마로 전환될 때 소비자가 어디에서 만족하고 실망하는지를 리뷰와 커뮤니티 데이터로 분석했습니다. 기업 협업 특성상 공개 가능한 범위만 정리했습니다.',
@@ -296,6 +297,26 @@ export const WORKS_KO: Work[] = [
         { title: '흥미 포인트 분류', body: '캐릭터, 스토리, 작화, 음악 등 요소별로 반응을 나눴습니다.' },
       ],
       flow: ['UGC 수집', '감성분석', '요소별 분류', '경쟁작 비교', '전략 제언'],
+      slides: {
+        overview: [
+          { src: img('osmu-slide-05.webp'), caption: '프로젝트 방향: 2차 창작물(애니메이션) 시청자 반응 분석' }
+        ],
+        problem: [
+          { src: img('osmu-slide-04.webp'), caption: '스텔라앤의 영상화 전략과 필요한 데이터' }
+        ],
+        approach: [
+          { src: img('osmu-slide-06.webp'), caption: '데이터 분석 진행 방법' },
+          { src: img('osmu-slide-07.webp'), caption: '판타지 3개 작품 리뷰 4,200건 분석 방법' },
+          { src: img('osmu-slide-14.webp'), caption: '나 혼자만 레벨업 회차별 감성 분석 (706건)' }
+        ],
+        results: [
+          { src: img('osmu-slide-09.webp'), caption: '토픽 모델링 결과: 6개 시청 경험 요인' },
+          { src: img('osmu-slide-10.webp'), caption: '긍정 반응 핵심' },
+          { src: img('osmu-slide-12.webp'), caption: '부정 반응 핵심' },
+          { src: img('osmu-slide-17.webp'), caption: '흥미 하락 포인트와 VoC 기반 리스크' },
+          { src: img('osmu-slide-18.webp'), caption: '추후 진행 방향' }
+        ],
+      },
       results: [
         '초기 반응에서는 캐릭터 비주얼과 성우 캐스팅에 대한 언급이 긍정·부정 감성과 함께 자주 나타났습니다 (관찰된 반응이며 인과관계는 검증하지 않음)',
         '원작 팬은 스토리 충실도에, 신규 유입층은 세계관과 성장 서사에 더 많이 반응하는 경향을 보였습니다',
@@ -351,6 +372,7 @@ export const WORKS_KO: Work[] = [
     tags: ['AI 에이전트', 'RAG', '재취업 지원'],
     cover: { tone: 'accent' },
     featured: true,
+    links: [{ label: '발표 자료 (PDF, 15쪽)', url: `${import.meta.env.BASE_URL}files/dasibom-presentation.pdf` }],
     detail: {
       overview: [
         '기업이 원하는 AI 활용 역량과 디지털 격차를 겪는 중장년층 사이의 불일치를 줄이기 위한 AI 교육 추천 에이전트입니다. 공모 제안서 내용을 바탕으로 정리했습니다.',
@@ -393,6 +415,29 @@ export const WORKS_KO: Work[] = [
           usage: '프로필 요약, 적합성 검증, 추천 이유 생성',
         },
       ],
+      slides: {
+        overview: [
+          { src: img('dasibom-slide-06.webp'), caption: '프로젝트 목표: AI 커리어 브릿지 교육 추천 에이전트' }
+        ],
+        problem: [
+          { src: img('dasibom-slide-03.webp'), caption: '중장년층과 노동시장의 변화' },
+          { src: img('dasibom-slide-05.webp'), caption: '정보의 파편화와 인지적 제약' }
+        ],
+        approach: [
+          { src: img('dasibom-slide-08.webp'), caption: '강의 데이터 수집과 벡터 DB 구축' },
+          { src: img('dasibom-slide-09.webp'), caption: '단계형 대화와 프로필 요약 기반 쿼리 생성' },
+          { src: img('dasibom-slide-10.webp'), caption: 'LLM 기반 강의 적합성 검증 모듈' }
+        ],
+        flow: [
+          { src: img('dasibom-slide-07.webp'), caption: '프로젝트 절차: 수집, 임베딩, 벡터 DB, RAG 챗봇, 웹' },
+          { src: img('dasibom-slide-11.webp'), caption: '사용자 입력부터 추천 결과까지의 웹 인터페이스' }
+        ],
+        results: [
+          { src: img('dasibom-slide-12.webp'), caption: '시스템 구현 화면' },
+          { src: img('dasibom-slide-13.webp'), caption: '기대효과: 개인·기업·사회' },
+          { src: img('dasibom-slide-14.webp'), caption: '활용방안' }
+        ],
+      },
       results: [
         '연세대학교 지역사회 경험학습 공모전 우수상 (2025.12)',
         '단계형 대화부터 근거 있는 강의 추천까지 이어지는 에이전트 절차 설계 (팀)',
