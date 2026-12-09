@@ -72,6 +72,8 @@ export const UI = {
       error: '전송에 실패했습니다. 잠시 후 다시 시도하거나 위 메일 주소로 직접 보내 주세요.',
       copy: '메일 주소 복사',
       copied: '복사됨',
+      close: '닫기',
+      open: '메시지 보내기 창 열기',
     },
     notFound: {
       title: '페이지를 찾을 수 없습니다',
@@ -149,6 +151,8 @@ export const UI = {
       error: 'Sending failed. Please try again later or email me directly.',
       copy: 'Copy email',
       copied: 'Copied',
+      close: 'Close',
+      open: 'Open message form',
     },
     notFound: {
       title: 'Page Not Found',
