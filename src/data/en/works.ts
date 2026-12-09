@@ -279,6 +279,7 @@ export const WORKS_EN: Work[] = [
     tags: ['UGC', 'Sentiment analysis', 'OSMU'],
     cover: { tone: 'navy' },
       featured: true,
+    links: [{ label: 'Presentation slides (PDF, 18 pages, Korean)', url: `${import.meta.env.BASE_URL}files/osmu-presentation.pdf` }],
     detail: {
       overview: [
         'We analyzed reviews and community posts to learn where audiences feel satisfied or let down when web novels and webtoons are adapted into animation or drama. Only publicly shareable parts are included here.',
@@ -293,6 +294,26 @@ export const WORKS_EN: Work[] = [
         { title: 'Engagement points', body: 'Grouped reactions by element: characters, story, art, and music.' },
       ],
       flow: ['UGC collection', 'Sentiment analysis', 'Element grouping', 'Competitor comparison', 'Recommendations'],
+      slides: {
+        overview: [
+          { src: img('osmu-slide-05.webp'), caption: 'Direction: analyzing viewer reactions to anime adaptations' }
+        ],
+        problem: [
+          { src: img('osmu-slide-04.webp'), caption: "Stelland's adaptation strategy and the data it needs" }
+        ],
+        approach: [
+          { src: img('osmu-slide-06.webp'), caption: 'Analysis plan' },
+          { src: img('osmu-slide-07.webp'), caption: 'Method: 4,200 reviews of three fantasy titles' },
+          { src: img('osmu-slide-14.webp'), caption: 'Episode-level sentiment analysis of Solo Leveling (706 reviews)' }
+        ],
+        results: [
+          { src: img('osmu-slide-09.webp'), caption: 'Topic modeling: six viewing-experience factors' },
+          { src: img('osmu-slide-10.webp'), caption: 'Key positive reactions' },
+          { src: img('osmu-slide-12.webp'), caption: 'Key negative reactions' },
+          { src: img('osmu-slide-17.webp'), caption: 'Drop-off points and VoC-based risks' },
+          { src: img('osmu-slide-18.webp'), caption: 'Next steps' }
+        ],
+      },
       results: [
         'Early reactions frequently mentioned character visuals and voice casting alongside positive or negative sentiment (an observed pattern, not a tested cause)',
         'Existing fans tended to react to story faithfulness, while newcomers responded more to world-building and growth arcs',
@@ -348,6 +369,7 @@ export const WORKS_EN: Work[] = [
     tags: ['AI agent', 'RAG', 'Re-employment'],
     cover: { tone: 'accent' },
     featured: true,
+    links: [{ label: 'Presentation slides (PDF, 15 pages, Korean)', url: `${import.meta.env.BASE_URL}files/dasibom-presentation.pdf` }],
     detail: {
       overview: [
         'An AI course recommendation agent that narrows the gap between the AI skills employers want and middle-aged adults facing a digital divide. This summary is based on the contest proposal.',
@@ -390,6 +412,29 @@ export const WORKS_EN: Work[] = [
           usage: 'Profile summary, fit check, recommendation reasons',
         },
       ],
+      slides: {
+        overview: [
+          { src: img('dasibom-slide-06.webp'), caption: 'Goal: an AI career-bridge course recommendation agent' }
+        ],
+        problem: [
+          { src: img('dasibom-slide-03.webp'), caption: 'Middle-aged workers and the changing labor market' },
+          { src: img('dasibom-slide-05.webp'), caption: 'Fragmented information and cognitive constraints' }
+        ],
+        approach: [
+          { src: img('dasibom-slide-08.webp'), caption: 'Course data collection and vector DB' },
+          { src: img('dasibom-slide-09.webp'), caption: 'Step-by-step dialogue and profile-based query generation' },
+          { src: img('dasibom-slide-10.webp'), caption: 'LLM-based course relevance check' }
+        ],
+        flow: [
+          { src: img('dasibom-slide-07.webp'), caption: 'Pipeline: collection, embedding, vector DB, RAG chatbot, web' },
+          { src: img('dasibom-slide-11.webp'), caption: 'Web interface from user input to recommendations' }
+        ],
+        results: [
+          { src: img('dasibom-slide-12.webp'), caption: 'Implemented system' },
+          { src: img('dasibom-slide-13.webp'), caption: 'Expected impact: individual, company, society' },
+          { src: img('dasibom-slide-14.webp'), caption: 'Use cases' }
+        ],
+      },
       results: [
         'Excellence Award, Yonsei University Community Experiential Learning Contest (2025.12)',
         'Designed an agent flow from guided dialogue to evidence-based course recommendation (team)',
