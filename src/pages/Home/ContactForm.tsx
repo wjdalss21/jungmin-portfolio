@@ -16,6 +16,8 @@ export default function ContactForm() {
   const { t } = useLang()
   const f = t.contactForm
   const [status, setStatus] = useState<Status>('idle')
+  // 실패 시 Web3Forms가 돌려준 원인 메시지 (문제 파악용)
+  const [detail, setDetail] = useState('')
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -26,16 +28,21 @@ export default function ContactForm() {
     formData.append('from_name', 'Jungmin Portfolio')
 
     setStatus('sending')
+    setDetail('')
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, { method: 'POST', body: formData })
-      const data = await response.json()
-      if (data.success) {
+      const data = await response.json().catch(() => ({}))
+      if (response.ok && data.success) {
         setStatus('success')
         form.reset()
       } else {
+        console.error('Web3Forms error', response.status, data)
+        setDetail(data.message ?? `HTTP ${response.status}`)
         setStatus('error')
       }
-    } catch {
+    } catch (err) {
+      console.error('Web3Forms request failed', err)
+      setDetail(err instanceof Error ? err.message : String(err))
       setStatus('error')
     }
   }
@@ -87,6 +94,9 @@ export default function ContactForm() {
               <WarningCircle size={18} weight="fill" aria-hidden="true" />
               {f.error}
             </span>
+          )}
+          {status === 'error' && detail && (
+            <span className="mt-1 block text-xs text-white/70">({detail})</span>
           )}
         </p>
       </div>
