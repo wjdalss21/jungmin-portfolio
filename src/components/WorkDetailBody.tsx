@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import {
+  ArrowRight,
   ArrowSquareOut,
+  LinkSimple,
   Article,
   CalendarBlank,
   ChartLineUp,
@@ -32,6 +35,7 @@ import TermText from '@/components/TermText'
 import { Badge } from '@/components/ui/badge'
 import { useLang } from '@/i18n/useLang'
 import type { SlideSection, Work } from '@/types'
+import { workPath } from '@/data/content'
 
 // 발표 자료 슬라이드. 클릭하면 원본 크기로 새 탭에서 열림
 function Slides({ work, section }: { work: Work; section: SlideSection }) {
@@ -84,7 +88,7 @@ function Block({
 
 // 상세 페이지 본문 (헤더, 커버, 섹션 블록). 상세 페이지와 인쇄용 페이지가 함께 사용
 export default function WorkDetailBody({ work }: { work: Work }) {
-  const { t } = useLang()
+  const { t, works } = useLang()
   const reduce = useReducedMotion()
   const d = work.detail
   if (!d) return null
@@ -382,6 +386,31 @@ export default function WorkDetailBody({ work }: { work: Work }) {
             ))}
           </div>
         </Block>
+
+        {work.related && work.related.length > 0 && (
+          <Block title={t.detail.related} icon={LinkSimple}>
+            <ul className="grid gap-4">
+              {work.related.map((r) => {
+                const target = works.find((w) => w.slug === r.slug)
+                if (!target) return null
+                return (
+                  <li key={r.slug}>
+                    <Link
+                      to={workPath(target)}
+                      className="group flex items-center justify-between gap-6 rounded-card bg-surface p-5 ring-1 ring-inset ring-line/10 transition-shadow hover:ring-accent/40 md:p-6"
+                    >
+                      <span>
+                        <span className="block font-bold text-ink">{target.title}</span>
+                        <span className="mt-1.5 block text-sm leading-relaxed">{r.note}</span>
+                      </span>
+                      <ArrowRight size={20} weight="bold" className="shrink-0 text-accent-ink transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </Block>
+        )}
         </div>
       </div>
     </>

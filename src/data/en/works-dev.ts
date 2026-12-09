@@ -115,6 +115,7 @@ export const MUSE_EN: Work = {
   featured: true,
   liveUrl: 'https://muse-nu-lemon.vercel.app/',
   repoUrl: 'https://github.com/wjdalss21/Docent',
+  related: [{ slug: 'docent', note: 'The research MUSE grew out of: docent reviews analyzed to derive narration tones and experience attributes' }],
   detail: {
     overview: [
       'Instead of a guide that reads the same script for every artwork, MUSE writes explanations that match the tone and depth each visitor picks.',
@@ -168,6 +169,9 @@ export const MUSE_EN: Work = {
         result: 'Repeating the same combination returns the stored explanation, so cache hits do not call the generation API again. (Hit rate and response time were not measured separately.)',
       },
     ],
+    slides: {
+      overview: [{ src: img('docent-slide-21.webp'), caption: 'Starting point: the four-tone prototype from the docent research' }],
+    },
     results: ['Built and deployed four key features on the web', 'Prevented repeat generation API calls for identical requests that hit the cache'],
     nextSteps: [
       { title: 'Audio guide (planned)', body: 'Convert generated explanations to speech with TTS. This also needs voice generation cost, audio storage, and playback.' },

@@ -117,6 +117,7 @@ export const MUSE_KO: Work = {
   featured: true,
   liveUrl: 'https://muse-nu-lemon.vercel.app/',
   repoUrl: 'https://github.com/wjdalss21/Docent',
+  related: [{ slug: 'docent', note: 'MUSE의 출발점이 된 연구. 도슨트 리뷰를 분석해 해설 톤과 경험 속성을 도출했습니다' }],
   detail: {
     overview: [
       '전시물마다 같은 설명을 읽어주는 기존 도슨트 대신, 관람객이 고른 톤과 이해 수준에 맞춰 해설을 만들어 주는 AI 도슨트 플랫폼입니다.',
@@ -170,6 +171,9 @@ export const MUSE_KO: Work = {
         result: '같은 조합을 다시 요청하면 저장된 해설을 바로 돌려주므로, 캐시가 적중한 요청은 해설 생성 API를 다시 호출하지 않습니다. (적중률·응답 시간은 별도로 측정하지 않았습니다)',
       },
     ],
+    slides: {
+      overview: [{ src: img('docent-slide-21.webp'), caption: '출발점: 도슨트 연구에서 설계한 4가지 해설 톤 프로토타입' }],
+    },
     results: ['주요 기능 4개 구현 및 웹 배포', '캐시가 적중한 동일 요청의 해설 생성 API 재호출 방지'],
     nextSteps: [
       { title: '오디오 가이드 (예정)', body: '생성한 해설을 TTS로 변환해 들을 수 있게 합니다. 음성 생성 비용과 음성 파일 저장, 재생 기능이 함께 필요합니다.' },

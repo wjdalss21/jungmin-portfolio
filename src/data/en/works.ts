@@ -154,6 +154,8 @@ export const WORKS_EN: Work[] = [
     tags: ['LangChain', 'RAG', 'BERTopic'],
     cover: { tone: 'navy' },
     featured: true,
+    links: [{ label: 'Research presentation (PDF, 24 pages, Korean)', url: `${import.meta.env.BASE_URL}files/docent-presentation.pdf` }],
+    related: [{ slug: 'muse', note: 'My solo project that turns the tone selection and attribute-based narration from this research into a Next.js + Claude web service' }],
       detail: {
       overview: [
         'Unlike a traditional audio guide that reads the same script for every artwork, we planned a LangChain and RAG docent AI that adjusts its explanation to each visitor’s interests and background.',
@@ -208,6 +210,30 @@ export const WORKS_EN: Work[] = [
           date: '2026.08',
         },
       ],
+      slides: {
+        overview: [
+          { src: img('docent-slide-07.webp'), caption: 'Research goal and questions' }
+        ],
+        problem: [
+          { src: img('docent-slide-05.webp'), caption: 'Limits of current digital docent services' },
+          { src: img('docent-slide-06.webp'), caption: 'Prior work and the research gap' }
+        ],
+        approach: [
+          { src: img('docent-slide-08.webp'), caption: 'Method: BERTopic, LLM labeling, Honeycomb mapping' },
+          { src: img('docent-slide-15.webp'), caption: 'Choosing K: NPMI, topic diversity, and qualitative review' },
+          { src: img('docent-slide-17.webp'), caption: 'LLM topic-labeling process' }
+        ],
+        flow: [
+          { src: img('docent-slide-16.webp'), caption: 'Four docent experience attributes' },
+          { src: img('docent-slide-18.webp'), caption: 'Content (What) vs. delivery (How) attributes' },
+          { src: img('docent-slide-19.webp'), caption: 'Mapping attributes to UX Honeycomb elements' }
+        ],
+        results: [
+          { src: img('docent-slide-21.webp'), caption: 'Prototype: choosing among four narration tones' },
+          { src: img('docent-slide-22.webp'), caption: 'Prototype: narration screens by attribute' },
+          { src: img('docent-slide-23.webp'), caption: 'Academic and practical implications' }
+        ],
+      },
       results: [
         'Presented at the Korea Society of IT Services Fall Conference (2025.11)',
         'Published in the Journal of Information Technology Services as first author (2026.08)',
