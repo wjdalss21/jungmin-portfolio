@@ -152,7 +152,7 @@ export const WORKS_EN: Work[] = [
     venue: 'Korea Society of IT Services',
     award: 'Journal paper',
     tags: ['LangChain', 'RAG', 'BERTopic'],
-    cover: { tone: 'navy' },
+    cover: { tone: 'navy', image: img('docent-cover.webp'), imageAlt: 'Title slide of the docent research presentation', imagePosition: 'center' },
     featured: true,
     links: [{ label: 'Research presentation (PDF, 24 pages, Korean)', url: `${import.meta.env.BASE_URL}files/docent-presentation.pdf` }],
     related: [{ slug: 'muse', note: 'My solo project that turns the tone selection and attribute-based narration from this research into a Next.js + Claude web service' }],

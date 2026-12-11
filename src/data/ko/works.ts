@@ -153,7 +153,7 @@ export const WORKS_KO: Work[] = [
     venue: '한국IT서비스학회',
     award: '학술지 게재',
     tags: ['LangChain', 'RAG', 'BERTopic'],
-    cover: { tone: 'navy' },
+    cover: { tone: 'navy', image: img('docent-cover.webp'), imageAlt: 'BERTopic 모델링 기반 도슨트 설명 경험 요소 도출 발표 표지', imagePosition: 'center' },
     featured: true,
     links: [{ label: '연구 발표 자료 (PDF, 24쪽)', url: `${import.meta.env.BASE_URL}files/docent-presentation.pdf` }],
     related: [{ slug: 'muse', note: '이 연구에서 설계한 톤 선택·속성별 해설을 Next.js와 Claude 기반 웹서비스로 직접 구현하고 있는 개인 프로젝트' }],
