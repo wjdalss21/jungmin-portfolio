@@ -97,34 +97,52 @@ export default function PrintDeck() {
 
   return (
     <div className="deck">
-      {/* 1. 표지: 흰 바탕 한 면. 이름, 큰 "Why?", 프로젝트를 시작한 질문 3개만 */}
-      <section className="deck-page relative flex flex-col overflow-hidden bg-bg px-20 pb-14 pt-16">
+      {/* 1. 표지: 파란 한 면에 이름·직무·한 줄 소개, 아래에 학력·경력·수상·자격 */}
+      <section className="deck-page relative flex flex-col overflow-hidden bg-accent px-20 pb-14 pt-16 text-white">
+        <p className="text-[15px] font-medium text-white/75">
+          {ko ? '포트폴리오' : 'Portfolio'}, {SITE}
+        </p>
+
+        <div className="mt-auto grid grid-cols-[minmax(0,1fr)_380px] items-end gap-12">
         <div>
-          <p className="text-[28px] font-bold tracking-tight text-ink">{p.name}</p>
-          <p className="mt-1 text-[16px] font-medium text-ink-soft">{DECK_ROLE[lang]}</p>
+          <p className="text-[20px] font-semibold text-white/85">{DECK_ROLE[lang]}</p>
+          <p className="mt-3 text-[96px] font-bold leading-none tracking-[-0.03em]">{p.name}</p>
+          <h1 className="mt-10 text-[30px] font-bold leading-[1.3] tracking-tight">
+            {p.headline[0]}
+            <br />
+            {p.headline[1]}
+          </h1>
+          <p className="mt-4 max-w-[40ch] text-[15.5px] leading-relaxed text-white/80 [word-break:keep-all]">{p.intro}</p>
         </div>
 
-        <p
-          aria-hidden="true"
-          className="mt-auto font-display text-[200px] font-semibold leading-[0.8] tracking-[-0.045em] text-ink"
-        >
-          Why<span className="text-deep">?</span>
-        </p>
+        {/* 생각하는 방식: 실제 프로젝트를 시작하게 한 질문 */}
+        <div className="rounded-[24px] bg-bg px-8 pb-7 pt-6 text-ink">
+          <p className="font-display text-[64px] font-semibold leading-none tracking-[-0.04em]">
+            Why<span className="text-accent">?</span>
+          </p>
+          <p className="mt-3 text-[13px] text-muted">
+            {ko ? '제가 프로젝트를 시작한 질문들' : 'Questions that started my projects'}
+          </p>
+          <ul className="mt-4 space-y-3">
+            {p.whyQuestions.map((q) => (
+              <li key={q.href} className="border-t border-line/10 pt-3">
+                <p className="text-[15px] font-semibold leading-snug [word-break:keep-all]">{q.question}</p>
+                <p className="mt-1 text-[12px] text-accent-ink">{q.project}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        </div>
 
-        <ul className="mt-12 border-t border-line/15">
-          {p.whyQuestions.map((q) => (
-            <li key={q.href} className="flex items-baseline justify-between gap-8 border-b border-line/15 py-4">
-              <p className="text-[20px] font-semibold tracking-tight text-ink">{q.question}</p>
-              <p className="shrink-0 text-[14px] text-muted">{q.project}</p>
-            </li>
+        <dl className="mt-auto grid grid-cols-4 gap-8 border-t border-white/30 pt-6">
+          {[{ label: ko ? '학력' : 'Education', value: p.school }, ...p.highlights].map((h) => (
+            <div key={h.label}>
+              <dt className="text-[12.5px] text-white/65">{h.label}</dt>
+              <dd className="mt-1.5 text-[14.5px] font-semibold leading-snug [word-break:keep-all]">{h.value}</dd>
+            </div>
           ))}
-        </ul>
-
-        <p className="mt-auto pt-10 text-[13px] text-muted">
-          {p.email}
-          <span className="mx-3 text-line/40">|</span>
-          {SITE}
-        </p>
+        </dl>
+        <p className="mt-6 text-[13px] text-white/80">{p.email}</p>
       </section>
 
       {/* 2. 소개 + 핵심 역량 */}
