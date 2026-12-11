@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Check, Copy, EnvelopeSimple, GithubLogo } from '@phosphor-icons/react'
+import { Check, Copy, DownloadSimple, EnvelopeSimple, GithubLogo } from '@phosphor-icons/react'
 import Reveal from '../../components/Reveal'
 import ContactModal from '../../components/ContactModal'
 import { useLang } from '../../i18n/useLang'
+import { SUMMARY_PDF_FILENAME, SUMMARY_PDF_URL } from '../../data/content'
 
 export default function ContactSection() {
   const { profile, t } = useLang()
@@ -49,6 +50,15 @@ export default function ContactSection() {
             >
               <GithubLogo size={18} weight="bold" aria-hidden="true" />
               {profile.githubLabel}
+            </a>
+            <a
+              href={SUMMARY_PDF_URL}
+              download={SUMMARY_PDF_FILENAME}
+              aria-label={t.pdfDownloadAria}
+              className="btn border border-white/40 text-white hover:border-white/70 print:hidden"
+            >
+              <DownloadSimple size={18} weight="bold" aria-hidden="true" />
+              {t.pdfDownload}
             </a>
           </div>
         </Reveal>

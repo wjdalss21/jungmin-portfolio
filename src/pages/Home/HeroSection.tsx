@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll } from 'motion/react'
-import { ArrowRight } from '@phosphor-icons/react'
+import { ArrowRight, DownloadSimple } from '@phosphor-icons/react'
 import { useLang } from '../../i18n/useLang'
+import { SUMMARY_PDF_FILENAME, SUMMARY_PDF_URL } from '../../data/content'
 import WhyFace from './WhyFace'
 import WhyRotator from './WhyRotator'
 import HeroCards from './HeroCards'
@@ -86,6 +87,10 @@ export default function HeroSection() {
                 <Link to="/#contact" className="btn-ghost">
                   {t.contact}
                 </Link>
+                <a href={SUMMARY_PDF_URL} download={SUMMARY_PDF_FILENAME} aria-label={t.pdfDownloadAria} className="btn-ghost">
+                  <DownloadSimple size={16} weight="bold" aria-hidden="true" />
+                  {t.pdfDownload}
+                </a>
               </motion.div>
             </div>
           </motion.div>

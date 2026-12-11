@@ -13,3 +13,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
 export const FEATURED_ORDER = ['docent', 'muse', 'infit', 'osmu', 'talky-owl', 'sns-experiment', 'edu-agent', 'mithril']
 
 export const workPath = (w: Work) => `/${w.kind === 'project' ? 'projects' : 'research'}/${w.slug}`
+
+// 인쇄용 가로 요약본 PDF (public/files)
+export const SUMMARY_PDF_URL = `${import.meta.env.BASE_URL}files/jungmin-portfolio-summary.pdf`
+export const SUMMARY_PDF_FILENAME = '박정민_포트폴리오_요약.pdf'
