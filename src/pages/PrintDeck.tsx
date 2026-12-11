@@ -5,6 +5,8 @@ import type { Work } from '@/types'
 
 // 가로(A4 landscape) 요약본: /print-deck?lang=ko 로만 접근, 메뉴에는 연결하지 않음
 const SITE = 'wjdalss21.github.io/jungmin-portfolio'
+// 요약본 표지에만 쓰는 직무명 (사이트 프로필 문구와 별개)
+const DECK_ROLE = { ko: 'AX & AI 서비스 기획 지원자', en: 'AX & AI Service Planning candidate' } as const
 
 // 요약본 안에서 같은 내용이 두 번 나오지 않도록 생략할 항목 (사이트에는 그대로 표시)
 // - 그 외 프로젝트: '연구와 발표'에 이미 있는 연구
@@ -95,63 +97,34 @@ export default function PrintDeck() {
 
   return (
     <div className="deck">
-      {/* 1. 표지: 큰 "Why?"와 실제 프로젝트를 시작하게 한 질문 3개 */}
-      <section className="deck-page relative grid grid-cols-[minmax(0,1fr)_390px] overflow-hidden bg-bg">
-        <div className="flex flex-col px-16 pb-14 pt-14">
-          <div>
-            <p className="text-[30px] font-bold tracking-tight text-ink">{p.name}</p>
-            <p className="mt-1 text-[16px] font-medium text-ink-soft">
-              {p.role}, {p.school}
-            </p>
-          </div>
-
-          <p
-            aria-hidden="true"
-            className="mt-auto font-display text-[208px] font-semibold leading-[0.78] tracking-[-0.045em] text-ink"
-          >
-            Why<span className="text-deep">?</span>
-          </p>
-
-          <h1 className="mt-12 text-[32px] font-bold leading-[1.25] tracking-tight text-ink">
-            {p.headline[0]}
-            <br />
-            {p.headline[1]}
-          </h1>
-          <p className="mt-4 max-w-[44ch] text-[14.5px] leading-relaxed text-ink-soft">{p.intro}</p>
-
-          <dl className="mt-9 flex gap-10 border-t border-line/15 pt-5">
-            {p.metrics.map((m) => (
-              <div key={m.label} className="flex items-baseline gap-2.5">
-                <dd className="font-display text-[28px] font-semibold leading-none text-deep">{m.value}</dd>
-                <dt className="text-[13px] text-ink-soft">{m.label}</dt>
-              </div>
-            ))}
-          </dl>
+      {/* 1. 표지: 흰 바탕 한 면. 이름, 큰 "Why?", 프로젝트를 시작한 질문 3개만 */}
+      <section className="deck-page relative flex flex-col overflow-hidden bg-bg px-20 pb-14 pt-16">
+        <div>
+          <p className="text-[28px] font-bold tracking-tight text-ink">{p.name}</p>
+          <p className="mt-1 text-[16px] font-medium text-ink-soft">{DECK_ROLE[lang]}</p>
         </div>
 
-        <aside className="flex flex-col bg-deep px-11 pb-12 pt-14 text-white">
-          <p className="text-[15px] font-semibold text-white/80">
-            {ko ? '프로젝트를 시작하게 한 질문' : 'The questions that started each project'}
-          </p>
-          <ul className="flex flex-1 flex-col justify-center">
-            {p.whyQuestions.map((q) => {
-              const w = works.find((x) => workPath(x) === q.href)
-              return (
-                <li key={q.href} className="border-t border-white/25 py-7 first:border-t-0">
-                  <p className="text-[22px] font-bold leading-[1.4] tracking-tight [word-break:keep-all]">{q.question}</p>
-                  <p className="mt-2.5 text-[13.5px] leading-snug text-white/75">
-                    {w?.title ?? q.project}
-                    {w?.award ? `, ${w.award}` : ''}
-                  </p>
-                </li>
-              )
-            })}
-          </ul>
-          <div className="space-y-1 border-t border-white/25 pt-5 text-[13px] text-white/85">
-            <p>{p.email}</p>
-            <p>{SITE}</p>
-          </div>
-        </aside>
+        <p
+          aria-hidden="true"
+          className="mt-auto font-display text-[200px] font-semibold leading-[0.8] tracking-[-0.045em] text-ink"
+        >
+          Why<span className="text-deep">?</span>
+        </p>
+
+        <ul className="mt-12 border-t border-line/15">
+          {p.whyQuestions.map((q) => (
+            <li key={q.href} className="flex items-baseline justify-between gap-8 border-b border-line/15 py-4">
+              <p className="text-[20px] font-semibold tracking-tight text-ink">{q.question}</p>
+              <p className="shrink-0 text-[14px] text-muted">{q.project}</p>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-auto pt-10 text-[13px] text-muted">
+          {p.email}
+          <span className="mx-3 text-line/40">|</span>
+          {SITE}
+        </p>
       </section>
 
       {/* 2. 소개 + 핵심 역량 */}
