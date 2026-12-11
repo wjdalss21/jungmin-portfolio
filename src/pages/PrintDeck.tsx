@@ -80,42 +80,64 @@ export default function PrintDeck() {
 
   return (
     <div className="deck">
-      {/* 1. 표지 */}
-      <Page className="bg-accent">
-        <div className="grid h-full grid-cols-12 gap-8">
-          <div className="col-span-7 flex flex-col justify-center rounded-[28px] bg-bg px-12 py-10">
-            <p className="font-display text-[96px] font-semibold leading-none tracking-tight text-ink">
-              Why<span className="text-accent">?</span>
+      {/* 1. 표지: 큰 "Why?"와 실제 프로젝트를 시작하게 한 질문 3개 */}
+      <section className="deck-page relative grid grid-cols-[minmax(0,1fr)_390px] overflow-hidden bg-bg">
+        <div className="flex flex-col px-16 pb-14 pt-14">
+          <div>
+            <p className="text-[30px] font-bold tracking-tight text-ink">{p.name}</p>
+            <p className="mt-1 text-[16px] font-medium text-ink-soft">
+              {p.role}, {p.school}
             </p>
-            <h1 className="mt-8 text-[34px] font-bold leading-tight tracking-tight text-ink">
-              {p.headline[0]}
-              <br />
-              {p.headline[1]}
-            </h1>
-            <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-ink-soft">{p.intro}</p>
           </div>
-          <div className="col-span-5 flex flex-col justify-between py-4 text-white">
-            <div>
-              <p className="text-[14px] text-white/75">{p.school}</p>
-              <p className="mt-2 text-[44px] font-bold leading-tight tracking-tight">{p.name}</p>
-              <p className="mt-1 text-[18px] font-semibold">{p.role}</p>
-            </div>
-            <dl className="grid grid-cols-3 gap-4">
-              {p.metrics.map((m) => (
-                <div key={m.label}>
-                  <dd className="font-display text-[52px] font-semibold leading-none">{m.value}</dd>
-                  <dt className="mt-2 text-[12px] leading-snug text-white/80">{m.label}</dt>
-                </div>
-              ))}
-            </dl>
-            <div className="space-y-1 text-[13px] text-white/90">
-              <p>{p.email}</p>
-              <p>{p.githubLabel}</p>
-              <p>{SITE}</p>
-            </div>
-          </div>
+
+          <p
+            aria-hidden="true"
+            className="mt-auto font-display text-[208px] font-semibold leading-[0.78] tracking-[-0.045em] text-ink"
+          >
+            Why<span className="text-deep">?</span>
+          </p>
+
+          <h1 className="mt-12 text-[32px] font-bold leading-[1.25] tracking-tight text-ink">
+            {p.headline[0]}
+            <br />
+            {p.headline[1]}
+          </h1>
+          <p className="mt-4 max-w-[44ch] text-[14.5px] leading-relaxed text-ink-soft">{p.intro}</p>
+
+          <dl className="mt-9 flex gap-10 border-t border-line/15 pt-5">
+            {p.metrics.map((m) => (
+              <div key={m.label} className="flex items-baseline gap-2.5">
+                <dd className="font-display text-[28px] font-semibold leading-none text-deep">{m.value}</dd>
+                <dt className="text-[13px] text-ink-soft">{m.label}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
-      </Page>
+
+        <aside className="flex flex-col bg-deep px-11 pb-12 pt-14 text-white">
+          <p className="text-[15px] font-semibold text-white/80">
+            {ko ? '프로젝트를 시작하게 한 질문' : 'The questions that started each project'}
+          </p>
+          <ul className="flex flex-1 flex-col justify-center">
+            {p.whyQuestions.map((q) => {
+              const w = works.find((x) => workPath(x) === q.href)
+              return (
+                <li key={q.href} className="border-t border-white/25 py-7 first:border-t-0">
+                  <p className="text-[22px] font-bold leading-[1.4] tracking-tight [word-break:keep-all]">{q.question}</p>
+                  <p className="mt-2.5 text-[13.5px] leading-snug text-white/75">
+                    {w?.title ?? q.project}
+                    {w?.award ? `, ${w.award}` : ''}
+                  </p>
+                </li>
+              )
+            })}
+          </ul>
+          <div className="space-y-1 border-t border-white/25 pt-5 text-[13px] text-white/85">
+            <p>{p.email}</p>
+            <p>{SITE}</p>
+          </div>
+        </aside>
+      </section>
 
       {/* 2. 소개 + 핵심 역량 */}
       <Page>
