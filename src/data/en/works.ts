@@ -393,7 +393,7 @@ export const WORKS_EN: Work[] = [
     venue: 'Yonsei University Community Experiential Learning Contest',
     award: 'Excellence Award',
     tags: ['AI agent', 'RAG', 'Re-employment'],
-    cover: { tone: 'accent' },
+    cover: { tone: 'accent', image: img('dasibom-cover.webp'), imageAlt: 'Title slide of the Dasi,Bom AI learning agent presentation', imagePosition: 'center' },
     featured: true,
     links: [{ label: 'Presentation slides (PDF, 15 pages, Korean)', url: `${import.meta.env.BASE_URL}files/dasibom-presentation.pdf` }],
     detail: {
