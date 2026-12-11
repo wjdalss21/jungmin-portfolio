@@ -303,7 +303,7 @@ export const WORKS_EN: Work[] = [
     role: 'Data analysis, insights',
     venue: 'Industry project with Stellar&',
     tags: ['UGC', 'Sentiment analysis', 'OSMU'],
-    cover: { tone: 'navy' },
+    cover: { tone: 'navy', image: img('osmu-cover.webp'), imageAlt: 'Title slide of the web novel-to-anime OSMU presentation', imagePosition: 'center' },
       featured: true,
     links: [{ label: 'Presentation slides (PDF, 18 pages, Korean)', url: `${import.meta.env.BASE_URL}files/osmu-presentation.pdf` }],
     detail: {

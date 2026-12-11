@@ -306,7 +306,7 @@ export const WORKS_KO: Work[] = [
     role: '데이터 분석, 인사이트 도출',
     venue: '스텔라앤 기업 협업',
     tags: ['UGC', '감성분석', 'OSMU'],
-    cover: { tone: 'navy' },
+    cover: { tone: 'navy', image: img('osmu-cover.webp'), imageAlt: '웹소설-애니메이션 매체 전환(OSMU)의 사용자 주요 흥미 포인트 도출 발표 표지', imagePosition: 'center' },
       featured: true,
     links: [{ label: '발표 자료 (PDF, 18쪽)', url: `${import.meta.env.BASE_URL}files/osmu-presentation.pdf` }],
     detail: {
