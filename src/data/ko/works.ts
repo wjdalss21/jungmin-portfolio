@@ -396,7 +396,7 @@ export const WORKS_KO: Work[] = [
     venue: '연세대학교 산업·사회 문제 해결을 위한 지역사회 경험학습 공모전',
     award: '우수상',
     tags: ['AI 에이전트', 'RAG', '재취업 지원'],
-    cover: { tone: 'accent' },
+    cover: { tone: 'accent', image: img('dasibom-cover.webp'), imageAlt: '다시,봄 중·장년 맞춤형 AI 교육 추천 에이전트 발표 표지', imagePosition: 'center' },
     featured: true,
     links: [{ label: '발표 자료 (PDF, 15쪽)', url: `${import.meta.env.BASE_URL}files/dasibom-presentation.pdf` }],
     detail: {
