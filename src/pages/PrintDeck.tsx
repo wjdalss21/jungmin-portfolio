@@ -6,6 +6,21 @@ import type { Work } from '@/types'
 // 가로(A4 landscape) 요약본: /print-deck?lang=ko 로만 접근, 메뉴에는 연결하지 않음
 const SITE = 'wjdalss21.github.io/jungmin-portfolio'
 
+// 요약본 안에서 같은 내용이 두 번 나오지 않도록 생략할 항목 (사이트에는 그대로 표시)
+// - 그 외 프로젝트: '연구와 발표'에 이미 있는 연구
+const SKIP_OTHER_WORKS = new Set(['pm-accident'])
+// - 경력 상세: 대표 프로젝트 카드나 연구 목록과 겹치는 항목
+const SKIP_ACTIVITY_DETAILS = new Set([
+  '오리지널 IP 채널 운영',
+  'Original IP channels',
+  '개인형 이동장치(PM) 사고 분석',
+  'Personal mobility (PM) accident analysis',
+  '맞춤형 도슨트 AI 연구',
+  'Personalized docent AI research',
+  '기업·대학 공동연구',
+  'Industry and university joint research',
+])
+
 const TONE: Record<Work['cover']['tone'], string> = {
   navy: 'bg-deep text-white',
   accent: 'bg-accent text-white',
@@ -76,7 +91,7 @@ export default function PrintDeck() {
   const featured = works
     .filter((w) => w.kind === 'project' && w.featured)
     .sort((a, b) => FEATURED_ORDER.indexOf(a.slug) - FEATURED_ORDER.indexOf(b.slug))
-  const others = works.filter((w) => !w.featured)
+  const others = works.filter((w) => !w.featured && !SKIP_OTHER_WORKS.has(w.slug))
 
   return (
     <div className="deck">
@@ -143,10 +158,7 @@ export default function PrintDeck() {
       <Page>
         <div className="grid h-full grid-cols-12 gap-10">
           <div className="col-span-5">
-            <p className="text-[12px] font-medium text-accent-ink">
-              {p.school}, {p.role}
-            </p>
-            <h2 className="mt-3 text-[26px] font-bold leading-snug tracking-tight text-ink">
+            <h2 className="text-[26px] font-bold leading-snug tracking-tight text-ink">
               <span className="text-accent-ink">{p.aboutTitle[0]}</span>
               <br />
               {p.aboutTitle[1]}
@@ -249,13 +261,18 @@ export default function PrintDeck() {
               <p className="mt-3 text-[14.5px] leading-relaxed text-ink-soft">{a.issuer}</p>
               {a.details && (
                 <ul className="mt-5 space-y-4">
-                  {a.details.map((d) => (
+                  {a.details.filter((d) => !SKIP_ACTIVITY_DETAILS.has(d.label)).map((d) => (
                     <li key={d.label} className="border-l-2 border-accent/40 pl-4">
                       <p className="text-[14.5px] font-semibold text-ink">{d.label}</p>
                       <p className="mt-1 text-[13.5px] leading-relaxed text-ink-soft">{d.body}</p>
                     </li>
                   ))}
                 </ul>
+              )}
+              {a.details?.some((d) => SKIP_ACTIVITY_DETAILS.has(d.label)) && (
+                <p className="mt-4 text-[12.5px] text-muted">
+                  {ko ? '관련 프로젝트와 연구 성과는 3~5쪽에 정리했습니다.' : 'Related projects and research are on pages 3 to 5.'}
+                </p>
               )}
             </div>
           ))}
