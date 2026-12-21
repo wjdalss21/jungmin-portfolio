@@ -160,7 +160,7 @@ export const PROFILE_EN: ProfileContent = {
   ],
   awards: [
     { title: 'IN-Fit, Grand Prize', issuer: 'Korea Digital Industry Society & Korea Smart Media Society', date: '2026.04' },
-    { title: 'AI learning agent for middle-aged adults, Excellence Award', issuer: 'Yonsei University Community Experiential Learning Contest', date: '2025.12', highlight: true },
+    { title: 'AI learning agent for middle-aged adults, Excellence Award', issuer: 'Yonsei University Community Experiential Learning Contest', date: '2025.12' },
     { title: 'Hotel recommendation AI chatbot, Service Track Award', issuer: 'Kensington College of Business Hackathon', date: '2025.08' },
   ],
   certificates: [

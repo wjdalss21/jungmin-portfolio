@@ -164,7 +164,7 @@ export const PROFILE_KO: ProfileContent = {
 
   awards: [
     { title: 'IN-Fit, 대상', issuer: '한국디지털산업학회 & 한국스마트미디어학회', date: '2026.04' },
-    { title: '중·장년 AI 교육 추천 에이전트, 우수상', issuer: '연세대학교 지역사회 경험학습 공모전', date: '2025.12', highlight: true },
+    { title: '중·장년 AI 교육 추천 에이전트, 우수상', issuer: '연세대학교 지역사회 경험학습 공모전', date: '2025.12' },
     {
       title: '호텔 추천 AI 챗봇, Service 분야 수상',
       issuer: 'Kensington College of Business Hackathon',
