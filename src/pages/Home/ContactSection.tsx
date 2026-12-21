@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Check, Copy, DownloadSimple, EnvelopeSimple, GithubLogo } from '@phosphor-icons/react'
 import Reveal from '../../components/Reveal'
 import ContactModal from '../../components/ContactModal'
+import ScrollHighlightText from '../../components/ScrollHighlightText'
 import { useLang } from '../../i18n/useLang'
 import { SUMMARY_PDF_FILENAME, SUMMARY_PDF_URL } from '../../data/content'
 
@@ -24,9 +25,11 @@ export default function ContactSection() {
     <section id="contact" className="section">
       <div className="container-page">
         <Reveal className="rounded-card bg-deep px-6 py-16 text-white md:px-16 md:py-24">
-          <h2 className="max-w-[24ch] text-2xl font-bold leading-[1.3] tracking-tight md:text-4xl">
-            {profile.contactTitle}
-          </h2>
+          {/* 소개 제목과 같은 효과: 스크롤에 맞춰 단어가 순서대로 진해짐 */}
+          <ScrollHighlightText
+            lines={[profile.contactTitle]}
+            className="max-w-[24ch] text-2xl font-bold leading-[1.3] tracking-tight md:text-4xl"
+          />
           <p className="mt-6 max-w-[48ch] text-lg text-white/80">{profile.contactBody}</p>
           <div className="mt-10 flex flex-wrap gap-3">
             {/* 메일 주소를 누르면 메시지 보내기 팝업이 뜸 */}
