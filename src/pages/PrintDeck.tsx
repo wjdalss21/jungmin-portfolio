@@ -1,12 +1,11 @@
 import { useEffect, type ReactNode } from 'react'
+import { Cursor, DotsThreeVertical, GithubLogo, MagnifyingGlass } from '@phosphor-icons/react'
 import { useLang } from '@/i18n/useLang'
 import { FEATURED_ORDER, workPath } from '@/data/content'
 import type { Work } from '@/types'
 
 // 가로(A4 landscape) 요약본: /print-deck?lang=ko 로만 접근, 메뉴에는 연결하지 않음
 const SITE = 'wjdalss21.github.io/jungmin-portfolio'
-// 요약본 표지에만 쓰는 직무명 (사이트 프로필 문구와 별개)
-const DECK_ROLE = { ko: 'AX & AI 서비스 기획 지원자', en: 'AX & AI Service Planning candidate' } as const
 
 // 요약본 안에서 같은 내용이 두 번 나오지 않도록 생략할 항목 (사이트에는 그대로 표시)
 // - 그 외 프로젝트: '연구와 발표'에 이미 있는 연구
@@ -97,52 +96,45 @@ export default function PrintDeck() {
 
   return (
     <div className="deck">
-      {/* 1. 표지: 파란 한 면에 이름·직무·한 줄 소개, 아래에 학력·경력·수상·자격 */}
-      <section className="deck-page relative flex flex-col overflow-hidden bg-accent px-20 pb-14 pt-16 text-white">
-        <p className="text-[15px] font-medium text-white/75">
-          {ko ? '포트폴리오' : 'Portfolio'}, {SITE}
-        </p>
+      {/* 1. 표지: 진한 파랑 한 면, PORTFOLIO 타이틀 + 이름 검색창 + 사이트 링크 */}
+      <section className="deck-page relative overflow-hidden bg-[#0047AB] text-white">
+        <p className="absolute left-10 top-8 text-[24px] font-medium">2026</p>
 
-        <div className="mt-auto grid grid-cols-[minmax(0,1fr)_380px] items-end gap-12">
-        <div>
-          <p className="text-[20px] font-semibold text-white/85">{DECK_ROLE[lang]}</p>
-          <p className="mt-3 text-[96px] font-bold leading-none tracking-[-0.03em]">{p.name}</p>
-          <h1 className="mt-10 text-[30px] font-bold leading-[1.3] tracking-tight">
-            {p.headline[0]}
-            <br />
-            {p.headline[1]}
+        <div className="absolute left-[72px] top-[168px] w-[640px]">
+          <p className="text-[24px] font-medium">{ko ? 'AI 서비스 기획 & AX' : 'AI Service Planning & AX'}</p>
+          <p className="mt-1 text-[112px] font-extrabold leading-[0.95] tracking-[-0.01em]">PORTFOLIO</p>
+          <div className="relative mt-4 h-[2px] w-[460px] bg-white">
+            <span className="absolute -right-1 -top-[3px] h-2 w-2 rounded-full bg-white" />
+          </div>
+
+          <div className="mt-6 flex h-[46px] w-[250px] items-center rounded-full bg-[#E9ECF1] px-4 text-ink">
+            <MagnifyingGlass size={18} className="text-muted" aria-hidden="true" />
+            <p className="flex-1 text-center text-[24px] font-extrabold tracking-[0.25em]">{p.name}</p>
+            <DotsThreeVertical size={20} weight="bold" className="text-muted" aria-hidden="true" />
+          </div>
+          <a href={p.github} className="mt-3 flex items-center gap-2.5 pl-3 text-[16px] tracking-wide">
+            <GithubLogo size={24} weight="fill" aria-hidden="true" />@wjdalss21
+          </a>
+
+          <h1 className="mt-8 whitespace-nowrap text-[30px] font-bold tracking-tight">
+            {ko ? '데이터로 문제를 찾고, AI로 해결방법을 설계합니다' : p.headline.join(' ')}
           </h1>
-          <p className="mt-4 max-w-[40ch] text-[15.5px] leading-relaxed text-white/80 [word-break:keep-all]">{p.intro}</p>
+          <p className="mt-4 text-[16px] leading-relaxed text-white/90">
+            {ko ? '사용자 데이터를 분석해 문제를 정의하고,' : p.intro}
+            {ko && <br />}
+            {ko && 'AI 기능을 활용하여 실제로 써 볼 수 있는 화면까지 기획합니다'}
+          </p>
         </div>
 
-        {/* 생각하는 방식: 실제 프로젝트를 시작하게 한 질문 */}
-        <div className="rounded-[24px] bg-bg px-8 pb-7 pt-6 text-ink">
-          <p className="font-display text-[64px] font-semibold leading-none tracking-[-0.04em]">
-            Why<span className="text-accent">?</span>
-          </p>
-          <p className="mt-3 text-[13px] text-muted">
-            {ko ? '제가 프로젝트를 시작한 질문들' : 'Questions that started my projects'}
-          </p>
-          <ul className="mt-4 space-y-3">
-            {p.whyQuestions.map((q) => (
-              <li key={q.href} className="border-t border-line/10 pt-3">
-                <p className="text-[15px] font-semibold leading-snug [word-break:keep-all]">{q.question}</p>
-                <p className="mt-1 text-[12px] text-accent-ink">{q.project}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        </div>
+        <a
+          href={`https://${SITE}/`}
+          className="absolute bottom-12 left-[64px] flex items-center gap-4 rounded-full bg-white py-2.5 pl-5 pr-6 text-ink"
+        >
+          <span className="text-[15px] font-bold text-[#0047AB]">{ko ? '포트폴리오 사이트 바로가기' : 'Visit portfolio site'}</span>
+          <span className="text-[15px]">https://{SITE}/</span>
+          <Cursor size={26} weight="fill" className="absolute -bottom-3 -right-3 text-ink" aria-hidden="true" />
+        </a>
 
-        <dl className="mt-auto grid grid-cols-4 gap-8 border-t border-white/30 pt-6">
-          {[{ label: ko ? '학력' : 'Education', value: p.school }, ...p.highlights].map((h) => (
-            <div key={h.label}>
-              <dt className="text-[12.5px] text-white/65">{h.label}</dt>
-              <dd className="mt-1.5 text-[14.5px] font-semibold leading-snug [word-break:keep-all]">{h.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-6 text-[13px] text-white/80">{p.email}</p>
       </section>
 
       {/* 2. 소개 + 핵심 역량 */}
