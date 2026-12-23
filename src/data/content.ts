@@ -9,8 +9,8 @@ export const CONTENT: Record<Lang, SiteContent> = {
   en: { profile: PROFILE_EN, works: WORKS_EN },
 }
 
-// 커리어넷 제출본 대표 프로젝트 순서 (목록에 없는 대표 프로젝트는 뒤에 배치)
-export const FEATURED_ORDER = ['docent', 'muse', 'infit', 'osmu', 'talky-owl', 'sns-experiment', 'edu-agent', 'mithril']
+// 대표 프로젝트 순서: 기획 근거가 가장 잘 드러나는 3개를 앞에 배치
+export const FEATURED_ORDER = ['muse', 'mithril', 'infit', 'docent', 'osmu', 'talky-owl', 'sns-experiment', 'edu-agent']
 
 export const workPath = (w: Work) => `/${w.kind === 'project' ? 'projects' : 'research'}/${w.slug}`
 

@@ -3,7 +3,7 @@ import type { Lang } from '../types'
 // 메뉴·버튼·섹션 제목 등 화면 고정 문구
 export const UI = {
   ko: {
-    siteTitle: '박정민 | AX & AI 기획 포트폴리오',
+    siteTitle: '박정민 | AI 서비스 기획 & AX 포트폴리오',
     skip: '본문으로 건너뛰기',
     nav: { about: '소개', competencies: '핵심역량', projects: '프로젝트', research: '연구', skills: '기술 스택', aria: '주요 메뉴' },
     contact: '연락하기',
@@ -41,6 +41,8 @@ export const UI = {
       overview: '개요',
       problem: '해결하려 한 문제',
       approach: '접근 방법',
+      planning: '기획 판단',
+      planned: '측정·적용 전',
       flow: '흐름도',
       stack: '기술 스택',
       reason: '선정 이유',
@@ -84,7 +86,7 @@ export const UI = {
     },
   },
   en: {
-    siteTitle: 'Jungmin Park | AX & AI Planning Portfolio',
+    siteTitle: 'Jungmin Park | AI Service Planning & AX Portfolio',
     skip: 'Skip to content',
     nav: { about: 'About', competencies: 'Strengths', projects: 'Projects', research: 'Research', skills: 'Tech stack', aria: 'Main menu' },
     contact: 'Get in touch',
@@ -122,6 +124,8 @@ export const UI = {
       overview: 'Overview',
       problem: 'Problem',
       approach: 'Approach',
+      planning: 'Planning decisions',
+      planned: 'Not yet measured',
       flow: 'Flow',
       stack: 'Tech Stack',
       reason: 'Why',

@@ -9,6 +9,7 @@ import {
   CalendarBlank,
   ChartLineUp,
   ChatCircleText,
+  ClipboardText,
   CheckCircle,
   FlowArrow,
   GithubLogo,
@@ -32,6 +33,7 @@ import WorkCover from '@/components/WorkCover'
 import DetailToc from '@/components/DetailToc'
 import FlowSteps from '@/components/FlowSteps'
 import TermText from '@/components/TermText'
+import WorkPlanning from '@/components/WorkPlanning'
 import { Badge } from '@/components/ui/badge'
 import { useLang } from '@/i18n/useLang'
 import type { SlideSection, Work } from '@/types'
@@ -229,6 +231,12 @@ export default function WorkDetailBody({ work }: { work: Work }) {
           </ol>
           <Slides work={work} section="approach" />
         </Block>
+
+        {d.planning && (
+          <Block title={t.detail.planning} icon={ClipboardText}>
+            <WorkPlanning items={d.planning} plannedLabel={t.detail.planned} />
+          </Block>
+        )}
 
         {d.flow && (
           <Block title={t.detail.flow} icon={FlowArrow}>

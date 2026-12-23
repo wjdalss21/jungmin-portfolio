@@ -110,7 +110,7 @@ export const MUSE_EN: Work = {
   period: '2026.06.20 - ongoing',
   team: 'Personal project',
   role: 'Planning, design, development',
-  tags: ['Next.js', 'Claude API', 'Supabase'],
+  tags: ['AI service planning', 'Personalization', 'Policy design'],
   cover: { tone: 'mint', image: img('muse-hero.webp'), imageAlt: 'MUSE AI docent start screen', imagePosition: 'center' },
   featured: true,
   liveUrl: 'https://muse-nu-lemon.vercel.app/',
@@ -134,6 +134,70 @@ export const MUSE_EN: Work = {
       },
       { title: 'Artwork detail', body: 'Streams explanations by tab: background, meaning and symbolism, and relationships.' },
       { title: 'Q&A chatbot', body: 'Visitors can keep asking questions based on the explanation.' },
+    ],
+    planning: [
+      {
+        title: 'Evidence from the research',
+        body: 'I collected 7,658 docent tour reviews and analyzed 3,071. Visitors cared about delivery and difficulty as well as an artwork’s background and meaning, so MUSE lets them choose the tone, depth, and attribute themselves.',
+      },
+      {
+        title: 'Product hypothesis',
+        body: 'If visitors can choose the perspective, tone, and depth, they will get an explanation that suits them better than one script for everyone.',
+      },
+      {
+        title: 'Key requirement: tone selection',
+        table: {
+          head: ['Item', 'Definition'],
+          rows: [
+            ['User action', 'Pick formal, humorous, child-friendly, or reflective before the explanation starts.'],
+            ['When to generate', 'Request an explanation once artwork, attribute, tone, and depth are all set.'],
+            ['Scope', 'Apply the chosen tone and depth to both the explanation and the chatbot.'],
+          ],
+        },
+      },
+      {
+        title: 'Policies and edge cases',
+        table: {
+          head: ['Situation', 'Handling', 'Status'],
+          rows: [
+            ['Same combination already stored', 'Show the stored explanation right away', 'Live'],
+            ['Combination not stored', 'Generate with Claude, stream it, and store it when complete', 'Live'],
+            ['Opened without choosing a tone', 'Send the visitor to tone selection', 'Live'],
+            ['No artwork data', 'Do not generate an explanation', 'Live'],
+            ['Another attribute chosen mid-generation', 'Cancel the earlier request and show the new one', 'Live'],
+            ['Explanation request fails', 'Show an error message', 'Live'],
+            ['Recovering from a failed request', 'Automatic retry and a retry button', 'Planned'],
+            ['QR code unrelated to an artwork', 'Tell the visitor the code is not valid', 'Planned'],
+          ],
+        },
+      },
+      {
+        title: 'Validation metrics',
+        planned: true,
+        body: 'I defined these as the metrics to validate at the MVP stage. None has been measured yet.',
+        table: {
+          head: ['Area', 'Metrics'],
+          rows: [
+            ['Usability', 'Share of QR scans that reach an explanation, generation completion rate'],
+            ['User value', 'Satisfaction, match with the chosen tone, follow-up question rate'],
+            ['Operations', 'Cache hit rate, cost per explanation, generation failure rate'],
+          ],
+        },
+      },
+      {
+        title: 'AI explanation quality criteria',
+        planned: true,
+        body: 'I plan to build a test set from artwork, tone, and attribute combinations and score it on these criteria.',
+        table: {
+          head: ['Criterion', 'Question to check'],
+          rows: [
+            ['Tone match', 'Does the chosen tone come through?'],
+            ['Accuracy', 'Does anything conflict with the artwork data?'],
+            ['Relevance', 'Does it stay on the chosen attribute?'],
+            ['Difficulty', 'Does the vocabulary fit the chosen depth?'],
+          ],
+        },
+      },
     ],
     flow: ['QR scan', 'Tone & depth', 'Cache lookup', 'Claude explanation', 'Chat Q&A'],
     tools: [
@@ -162,10 +226,10 @@ export const MUSE_EN: Work = {
     gallery: [{ src: img('docent-screens.webp'), caption: 'Artwork list, tone selection, artwork explanation, QR scan' }],
     troubleshooting: [
       {
-        title: 'Paying twice for the same explanation',
-        problem: 'The Claude API bills per request, so asking again for the same artwork, attribute, and tone wasted money.',
+        title: 'An operating decision: stop paying twice for the same explanation',
+        problem: 'The Claude API bills per request, so the more popular an artwork is, the more often the same explanation is paid for.',
         approach:
-          'Designed a docent_cache table with a composite unique key of four values (artwork_id, attribute, tone, level). The Route Handler checks the cache first: if found it returns immediately, otherwise it generates the explanation with Claude and stores it.',
+          'I judged that when the conditions are identical, regenerating costs more than it is worth. I designed a docent_cache table with a composite unique key of four values (artwork_id, attribute, tone, level). The Route Handler checks the cache first: if found it returns immediately, otherwise it generates the explanation with Claude and stores it.',
         result: 'Repeating the same combination returns the stored explanation, so cache hits do not call the generation API again. (Hit rate and response time were not measured separately.)',
       },
     ],

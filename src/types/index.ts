@@ -45,6 +45,14 @@ export interface TroubleShooting {
   result: string
 }
 
+// 기획 근거 (가설, 지표, 정책, AS-IS/TO-BE 등). planned는 아직 측정·적용 전인 항목
+export interface PlanningItem {
+  title: string
+  planned?: boolean
+  body?: string
+  table?: { head: string[]; rows: string[][] }
+}
+
 export type SlideSection = 'overview' | 'problem' | 'approach' | 'flow' | 'results'
 
 export interface WorkDetail {
@@ -53,6 +61,7 @@ export interface WorkDetail {
   approach: ApproachStep[]
   // 접근 방법 대신 쓸 섹션 제목 (예: 내 역할, 주요 기능)
   approachTitle?: string
+  planning?: PlanningItem[]
   flow?: string[]
   // 사용한 전체 기술 목록 (배지로 표시)
   tools?: string[]

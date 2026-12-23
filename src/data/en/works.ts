@@ -11,7 +11,7 @@ export const WORKS_EN: Work[] = [
     period: '2026.07 - 2026.10',
     team: 'Stellar&',
     role: 'AI Content Planning Intern',
-    tags: ['AI video', 'Web novels', 'Service planning'],
+    tags: ['Process improvement', 'User path planning', 'AI content'],
     cover: { tone: 'navy', image: img('mithril-home.webp'), imageAlt: 'MITHRIL creation mode selection screen', imagePosition: 'left top' },
     featured: true,
     detail: {
@@ -29,6 +29,20 @@ export const WORKS_EN: Work[] = [
         { title: 'Trailer conversion quality tests', body: 'Tested trailer conversion quality with Gemini, researched and compared shared prompt examples, and documented how to get the intended tone.' },
         { title: 'Video model and competitor comparison', body: 'Ran prompt-level experiments with video models such as Higgsfield and Seedance 2.5 as a team, and compared five competing tools (Higgsfield, LTX Studio, Toonkit, and others) to set situational criteria together.' },
         { title: 'Pipeline redesign', body: 'Took part in redesigning the trailer adaptation pipeline from a bottom-up to a top-down structure.' },
+      ],
+      planning: [
+        {
+          title: 'As-is and to-be',
+          table: {
+            head: ['', 'As-is', 'To-be'],
+            rows: [
+              ['Needed to start', 'A web novel source', 'A source work or your own IP character'],
+              ['Production flow', 'Source → story adaptation → video', 'Existing flow + character setup → prompt → video'],
+              ['Users without a source', 'Could not start', 'Start from character setup'],
+              ['Ways to start', '1', '2 (added to the product)'],
+            ],
+          },
+        },
       ],
       flow: ['Story adaptation', 'Characters and items', 'Image generation', 'Video generation'],
       tools: ['Gemini', 'Higgsfield', 'Seedance 2.5'],
@@ -57,7 +71,7 @@ export const WORKS_EN: Work[] = [
     role: 'Planning and direction',
     venue: 'Korea Digital Industry Society & Korea Smart Media Society Spring Conference',
     award: 'Grand Prize',
-    tags: ['Multimodal AI', 'LangGraph', 'Service planning'],
+    tags: ['Problem definition', 'Evaluation design', 'AI agent planning'],
     cover: { tone: 'accent', image: img('infit-home.png'), imageAlt: 'IN-Fit home screen' },
     featured: true,
     liveUrl: 'https://infit-ten.vercel.app/',
@@ -88,6 +102,37 @@ export const WORKS_EN: Work[] = [
         {
           title: 'Agent structure',
           body: 'Designed a flow where seven agents divide the work under a LangGraph orchestrator.',
+        },
+      ],
+      planning: [
+        {
+          title: 'Data needed for each criterion',
+          table: {
+            head: ['Criterion', 'Data', 'What it checks'],
+            rows: [
+              ['Expertise', 'Voice, text, video frames, hashtags', 'Concrete evidence such as ingredients and figures, demos and comparisons'],
+              ['Trustworthiness', 'Voice, text, ad disclosure', 'Exaggeration, mention of drawbacks, sponsorship labels'],
+              ['Attractiveness', 'Video, cover image, likes and comments', 'Quality of color, lighting, and composition, public reactions'],
+              ['Risk', 'External news', 'Negative issues. Three or more excludes the channel'],
+            ],
+          },
+        },
+        {
+          title: 'Why the agents are split',
+          body: 'Each criterion needs different data and scoring. Instead of asking for one overall judgment, we split the roles by step so scores and rejection reasons can be checked per criterion.',
+        },
+        {
+          title: 'Next validation step',
+          planned: true,
+          body: 'The plan is to compare brand managers’ ratings with IN-Fit results to check recommendation accuracy.',
+          table: {
+            head: ['Comparison', 'Question to check'],
+            rows: [
+              ['Top recommendation overlap', 'Do the channels managers pick appear among the top results?'],
+              ['Score correlation', 'Do expertise, trust, and attractiveness scores move together?'],
+              ['Quality of rejection reasons', 'Would a manager accept the reason?'],
+            ],
+          },
         },
       ],
       flow: [

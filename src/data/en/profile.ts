@@ -2,7 +2,7 @@ import type { ProfileContent } from '../../types'
 
 export const PROFILE_EN: ProfileContent = {
   name: 'Jungmin Park',
-  role: 'AX & AI Planning candidate',
+  role: 'AI Service Planning & AX candidate',
   school: 'Management Information Systems, Kyonggi University',
   headline: ['I find problems in data', 'and design solutions with AI'],
   intro: 'I analyze user data to define problems, plan AI features, and build screens people can actually try.',
@@ -35,7 +35,7 @@ export const PROFILE_EN: ProfileContent = {
     items: [
       {
         title: 'Finding user needs and improvements through data',
-        body: 'I analyze user reviews and business data to learn what people value and where they struggle. In a collaboration with Stellar&, I analyzed reader reactions to web novel adaptations, and in the docent UX study I used BERTopic to derive key attributes from user reviews. I have turned these findings into directions for improving services and content.',
+        body: 'I use analysis as evidence for service decisions. I collected 7,658 docent reviews and analyzed 3,071 to find four explanation attributes visitors value, then carried them into the tone and attribute choices in MUSE. With Stellar&, I analyzed reader reactions to web novel adaptations.',
         links: [
           { label: 'OSMU insights', href: '/projects/osmu' },
           { label: 'Docent UX study', href: '/projects/docent' },
@@ -43,7 +43,7 @@ export const PROFILE_EN: ProfileContent = {
       },
       {
         title: 'Planning AI services from the user’s side',
-        body: 'I understand a service’s purpose and flow, then turn user needs into features and evaluation criteria. For IN-Fit, I planned the evaluation framework for brand and influencer fit and the AI agent flow. As an intern at Stellar&, I looked at the complex choices and explanations in the adaptation and video process from the user’s side and worked on conveying them through more intuitive UX/UI.',
+        body: 'I first work out what criteria the AI should judge by and where users get stuck. For IN-Fit, I set the criteria for brand and influencer fit and split the agents by judgment step. For MITHRIL, users without a source work could not start at all, so I proposed a second path that was added to the product.',
         links: [
           { label: 'IN-Fit', href: '/projects/infit' },
           { label: 'MITHRIL', href: '/projects/mithril' },
@@ -51,7 +51,7 @@ export const PROFILE_EN: ProfileContent = {
       },
       {
         title: 'Turning plans into working products',
-        body: 'I move ideas into real screens and features while weighing implementation constraints. In my personal project MUSE, I handled planning, design, and development, and designed a cache to cut the cost of regenerating AI explanations. In Talky Owl, I built the home, case record, and AI verdict screens and improved how data is fetched and state is handled.',
+        body: 'I build what I plan, which shows me the technical limits and running costs. In MUSE, I designed a cache policy to avoid paying to regenerate the same explanation. In Talky Owl, I built the home, case record, and AI verdict screens and improved how data is fetched.',
         links: [
           { label: 'MUSE', href: '/projects/muse' },
           { label: 'Talky Owl', href: '/projects/talky-owl' },

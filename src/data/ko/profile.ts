@@ -2,7 +2,7 @@ import type { ProfileContent } from '../../types'
 
 export const PROFILE_KO: ProfileContent = {
   name: '박정민',
-  role: 'AX & AI 기획 지원자',
+  role: 'AI 서비스 기획 & AX 지원자',
   school: '경기대학교 경영정보학과',
   headline: ['데이터로 문제를 찾고,', 'AI로 해결을 설계합니다'],
   intro: '사용자 데이터를 분석해 문제를 정의하고, AI 기능을 기획해 실제로 써 볼 수 있는 화면까지 만듭니다.',
@@ -35,7 +35,7 @@ export const PROFILE_KO: ProfileContent = {
     items: [
       {
         title: '데이터 분석으로 사용자 요구와 개선 방향 도출',
-        body: '사용자 리뷰와 비즈니스 데이터를 분석해 사람들이 무엇을 중요하게 여기고, 어디에서 어려움을 느끼는지 파악합니다. 스텔라앤 협업에서는 웹소설 영상화에 대한 독자 반응을 분석했고, 도슨트 UX 연구에서는 BERTopic으로 사용자 후기의 주요 속성을 도출했습니다. 분석 결과를 서비스와 콘텐츠의 개선 방향으로 연결해 왔습니다.',
+        body: '분석 결과를 서비스 판단의 근거로 씁니다. 도슨트 리뷰 7,658건을 수집하고 3,071건을 분석해 관람객이 중요하게 느끼는 해설 속성 4가지를 찾았고, 이를 MUSE의 톤·속성 선택 기능으로 연결했습니다. 스텔라앤 협업에서는 웹소설 영상화에 대한 독자 반응을 분석했습니다.',
         links: [
           { label: 'OSMU 인사이트', href: '/projects/osmu' },
           { label: '도슨트 UX 연구', href: '/projects/docent' },
@@ -43,7 +43,7 @@ export const PROFILE_KO: ProfileContent = {
       },
       {
         title: '사용자 관점의 AI 서비스 기획',
-        body: '서비스의 목적과 이용 흐름을 이해하고, 사용자 요구를 기능과 평가 기준으로 구체화합니다. IN-Fit에서는 브랜드와 인플루언서의 적합도를 판단하는 평가 체계와 AI 에이전트 흐름을 기획했습니다. 스텔라앤 인턴에서는 각색·영상 제작 과정의 복잡한 선택과 설명을 사용자 입장에서 살피며, 더 직관적인 UX/UI로 전달할 방법을 고민했습니다.',
+        body: 'AI가 어떤 기준으로 판단하고 사용자가 어디서 막히는지 먼저 정리합니다. IN-Fit에서는 브랜드와 인플루언서의 적합도 평가 기준을 세우고 판단 단계별로 에이전트를 나눴습니다. MITHRIL에서는 원작이 없으면 시작할 수 없던 흐름에 새 이용 경로를 건의해 제품에 반영됐습니다.',
         links: [
           { label: 'IN-Fit', href: '/projects/infit' },
           { label: 'MITHRIL', href: '/projects/mithril' },
@@ -51,7 +51,7 @@ export const PROFILE_KO: ProfileContent = {
       },
       {
         title: '기획을 구현으로 연결하는 개발 역량',
-        body: '기획한 아이디어를 실제 화면과 기능으로 옮기며 구현 과정의 제약을 함께 고려합니다. 개인 프로젝트 MUSE에서는 기획·디자인·개발을 수행하고, AI 해설의 반복 생성 비용을 줄이기 위한 캐시를 설계했습니다. 말해부엉에서는 홈·사건 기록·AI 판결 결과 화면을 구현하며 데이터 조회와 상태 처리 구조를 개선했습니다.',
+        body: '기획한 기능을 직접 구현하며 기술적 제약과 운영 비용까지 확인합니다. MUSE에서는 같은 해설을 다시 생성하는 비용을 줄이는 캐시 정책을 설계했고, 말해부엉에서는 홈·사건 기록·AI 판결 결과 화면을 구현하며 데이터 조회 구조를 개선했습니다.',
         links: [
           { label: 'MUSE', href: '/projects/muse' },
           { label: '말해부엉', href: '/projects/talky-owl' },
